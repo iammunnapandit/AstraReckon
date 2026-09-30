@@ -41,6 +41,32 @@ export function IconClose({ className = 'icon' }) {
   )
 }
 
+export function IconMail({ className = 'icon' }) {
+  return (
+    <svg className={className} {...base}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  )
+}
+
+export function IconCheck({ className = 'icon' }) {
+  return (
+    <svg className={className} {...base}>
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  )
+}
+
+// Four-point star from the logo mark. Filled, so it reads at small sizes.
+export function Sparkle({ className = 'icon' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2c.6 4.6 2.4 7.4 10 10-7.6 2.6-9.4 5.4-10 10-.6-4.6-2.4-7.4-10-10 7.6-2.6 9.4-5.4 10-10Z" />
+    </svg>
+  )
+}
+
 // Plus that becomes a minus: the vertical stroke is hidden when the parent is open.
 export function IconPlusMinus({ className = 'icon' }) {
   return (

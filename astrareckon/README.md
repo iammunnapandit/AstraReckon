@@ -56,7 +56,7 @@ Placeholders are clearly tagged on the page ("Placeholder — replace …").
 - **Testimonials** — real, approved quotes and client logos (`TESTIMONIALS`)
 - **Stats** — replace `XX+` with verified figures (`STATS`)
 - **Tech stack** — keep only technologies AstraReckon actually delivers with (`EXPERTISE`)
-- **Contact** — CTAs use a placeholder `mailto:hello@astrareckon.com` (`src/sections/FinalCta.jsx`, `src/sections/Footer.jsx`)
+- **Contact** — CTAs use `mailto:astrareckon@gmail.com` (`src/sections/FinalCta.jsx`, `src/sections/Footer.jsx`)
 - **Social links** — footer points to platform home pages; swap in real profile URLs
 - **Nav** — "Solutions" and "Insights" point to the Technology and Case Studies sections until those pages exist
 - If an official SVG logo exists, swap it into `src/assets/brand/` for sharper scaling

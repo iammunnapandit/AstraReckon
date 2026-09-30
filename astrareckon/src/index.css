@@ -1,27 +1,37 @@
 /* ==========================================================================
    AstraReckon — design tokens, base type, shared components, motion
-   Brand accent is the "Astra" navy from the logo. Gold lives in the logo only.
+   Palette is sampled from the logo: "Astra" navy, the mark's royal blue and
+   the "Reckon" gold. Gold is an accent (stars, rules, icons), never body text.
    ========================================================================== */
 
 :root {
-  /* colour */
-  --brand: #0d2c6b;
-  --brand-hover: #0a2254;
+  /* colour — from the logo */
+  --brand: #0b2b61; /* "Astra" navy */
+  --brand-hover: #07204a;
   --brand-tint: #eef1f7;
+  --brand-blue: #0d5fa8; /* logo mark blue */
+  --brand-blue-bright: #1673c8;
+  --gold: #dc9f2c; /* "Reckon" gold */
+  --gold-light: #f0c15a;
+  --gold-deep: #a8710f; /* gold that passes contrast on white, for small text */
 
+  /* cool neutrals, tinted towards the brand navy */
   --bg: #ffffff;
-  --bg-alt: #f6f6f3;
-  --text: #16181d;
-  --text-2: #4a4f59;
-  --text-3: #7b808a;
-  --line: #e5e5e5;
-  --line-strong: #d4d4d4;
+  --bg-alt: #f5f8fc;
+  --bg-deep: #071a3d; /* footer */
+  --text: #0f1d3a;
+  --text-2: #4a5670;
+  --text-3: #7c879b;
+  --line: #e3e9f2;
+  --line-strong: #cfd9e6;
 
-  /* type — one family */
+  /* type */
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* display face: geometric like the logo wordmark — headlines, nav, buttons */
+  --font-display: 'Plus Jakarta Sans', var(--font);
 
   --fs-h1: clamp(2.75rem, 1.6rem + 4.2vw, 4.5rem);   /* 44 → 72 */
-  --fs-h2: clamp(2.125rem, 1.5rem + 2.2vw, 3.25rem); /* 34 → 52 */
+  --fs-h2: clamp(2rem, 1.45rem + 1.9vw, 3rem); /* 32 → 48 */
   --fs-h3: clamp(1.375rem, 1.2rem + 0.5vw, 1.75rem); /* 22 → 28 */
   --fs-lead: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
   --fs-body: 1.0625rem; /* 17 */
@@ -45,6 +55,7 @@
   --col-gap: clamp(16px, 2.2vw, 32px);
   --section: clamp(72px, 9vw, 128px);
   --header-h: 76px;
+  --topbar-h: 40px; /* utility bar above the header; hidden ≤1024px */
 
   --radius: 6px;
   --radius-sm: 4px;
@@ -190,45 +201,80 @@ button {
 .label {
   display: block;
   font-size: var(--fs-label);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--brand-blue);
+}
+
+/* Section eyebrow: short gold rule + blue caps. Used by the hero and every section head. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+}
+
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 36px;
+  height: 2px;
+  background: var(--gold);
+}
+
+/* Headings share the display face and the logo navy */
+.h1,
+.h2,
+.h3 {
+  font-family: var(--font-display);
   color: var(--brand);
+  text-wrap: balance;
 }
 
 .h1 {
   font-size: var(--fs-h1);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
 .h2 {
   font-size: var(--fs-h2);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  word-spacing: 0.03em;
 }
 
 .h3 {
   font-size: var(--fs-h3);
-  font-weight: 500;
-  line-height: 1.25;
+  font-weight: 600;
+  line-height: 1.3;
   letter-spacing: -0.015em;
+}
+
+/* Accent words inside headings take the logo-mark blue */
+.accent {
+  color: var(--brand-blue);
 }
 
 .lead {
   font-size: var(--fs-lead);
-  line-height: 1.6;
+  line-height: 1.7;
   color: var(--text-2);
   max-width: 34em;
 }
 
 .body {
   color: var(--text-2);
+  line-height: 1.75;
   max-width: 38em;
 }
 
@@ -267,9 +313,11 @@ button {
   gap: 10px;
   height: 48px;
   padding: 0 22px;
+  font-family: var(--font-display);
   font-size: var(--fs-small);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.005em;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   white-space: nowrap;
@@ -295,6 +343,16 @@ button {
 
 .btn--secondary:hover {
   border-color: var(--text);
+}
+
+/* Gold on navy surfaces only — the one high-emphasis action there */
+.btn--gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--brand);
+}
+
+.btn--gold:hover {
+  background: var(--gold-light);
 }
 
 .btn--sm {

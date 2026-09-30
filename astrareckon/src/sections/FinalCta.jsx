@@ -13,10 +13,10 @@ export default function FinalCta() {
             will suggest a sensible next step.
           </p>
           <div className="cta__actions" data-reveal style={{ '--d': '.15s' }}>
-            <a className="btn btn--primary" href="mailto:hello@astrareckon.com?subject=New%20project">
+            <a className="btn btn--primary" href="mailto:astrareckon@gmail.com?subject=New%20project">
               Talk to AstraReckon <Arrow />
             </a>
-            <a className="cta__mail" href="mailto:hello@astrareckon.com">hello@astrareckon.com</a>
+            <a className="cta__mail" href="mailto:astrareckon@gmail.com">astrareckon@gmail.com</a>
           </div>
         </div>
         <Photo

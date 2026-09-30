@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import Logo from './Logo'
-import { Arrow, ArrowUpRight, IconClose, IconMenu } from './Icons'
+import { Arrow, ArrowUpRight, IconClose, IconMail, IconMenu } from './Icons'
+
+const OFFERINGS = ['Custom software', 'ERP', 'Business automation', 'Digital growth']
 
 const NAV = [
   ['Home', '#top'],
@@ -24,7 +26,7 @@ const SECTION_TO_NAV = {
   testimonials: '#work',
 }
 
-const EMAIL = 'hello@astrareckon.com'
+const EMAIL = 'astrareckon@gmail.com'
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -72,9 +74,17 @@ export default function Header() {
     <header className={`header ${scrolled || open ? 'header--scrolled' : ''}`}>
       <div className="topbar">
         <div className="container topbar__inner">
-          <p>Custom software · ERP · Business automation · Digital growth</p>
+          <ul className="topbar__offer" aria-label="What we do">
+            {OFFERINGS.map((o) => (
+              <li key={o}>{o}</li>
+            ))}
+          </ul>
           <ul className="topbar__links">
-            <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+            <li>
+              <a href={`mailto:${EMAIL}`}>
+                <IconMail className="icon topbar__ext" /> {EMAIL}
+              </a>
+            </li>
             <li>
               <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
                 LinkedIn <ArrowUpRight className="icon topbar__ext" />
