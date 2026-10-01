@@ -7,9 +7,9 @@ const OFFERINGS = ['Custom software', 'ERP', 'Business automation', 'Digital gro
 const NAV = [
   ['Home', '#top'],
   ['What We Do', '#services'],
-  ['Solutions', '#process'], // back to '#expertise' when that section returns
+  ['How We Work', '#process'],
   ['Industries', '#industries'],
-  ['Insights', '#work'],
+  ['Our Work', '#work'],
   ['About', '#about'],
 ]
 
