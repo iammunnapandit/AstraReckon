@@ -2,55 +2,106 @@ import { Arrow } from '../components/Icons'
 import Photo from '../components/Photo'
 import { CASE_STUDIES } from '../data/content'
 
-function Facts({ c, full }) {
+// Results stay hidden until a real, verified figure replaces the "[Verified outcome …]" placeholder.
+const hasResult = (c) => Boolean(c.result) && !c.result.startsWith('[')
+
+function Badge({ c }) {
+  return c.placeholder ? <span className="work-badge">Sample project</span> : null
+}
+
+function Tech({ items }) {
   return (
-    <dl className="case__facts">
-      <div><dt>Industry</dt><dd>{c.industry}</dd></div>
-      <div><dt>Challenge</dt><dd>{c.challenge}</dd></div>
-      <div><dt>Solution</dt><dd>{c.solution}</dd></div>
-      {full && <div><dt>Result</dt><dd className="case__result">{c.result}</dd></div>}
-      <div><dt>Technology</dt><dd>{c.tech.join(' · ')}</dd></div>
-    </dl>
+    <ul className="work-tech" aria-label="Technology">
+      {items.map((t) => (
+        <li key={t}>{t}</li>
+      ))}
+    </ul>
   )
 }
 
+// Featured case as a wide split card, the others as a pair of photo cards beneath it.
 export default function CaseStudies() {
   const [featured, ...rest] = CASE_STUDIES
+
   return (
-    <section className="section" id="work">
+    <section className="section work" id="work">
       <div className="container">
-        <div className="grid head">
-          <div className="head__main">
-            <p className="label" data-reveal>Case studies</p>
-            <h2 className="h2" data-reveal style={{ '--d': '.05s' }}>Technology in action.</h2>
+        <div className="grid sec-head">
+          <div className="sec-head__main">
+            <p className="eyebrow" data-reveal>Our Work</p>
+            <h2 className="h2" data-reveal style={{ '--d': '.05s' }}>
+              Technology in <span className="accent">action.</span>
+            </h2>
           </div>
-          <div className="head__aside" data-reveal style={{ '--d': '.1s' }}>
-            <p className="placeholder-note">Demonstration projects — replace with approved client work</p>
-          </div>
+          <p className="lead sec-head__aside" data-reveal style={{ '--d': '.1s' }}>
+            The kind of problems we solve — connected ERP platforms, business software and digital growth.
+          </p>
         </div>
 
-        <article className="grid case case--featured">
-          <Photo
-            name={featured.photo}
-            alt={featured.alt}
-            className="case__photo"
-            sizes="(max-width: 1024px) 100vw, 60vw"
-          />
-          <div className="case__body" data-reveal>
-            <h3 className="h3 case__title">{featured.title}</h3>
-            <Facts c={featured} full />
-            <a href="#contact" className="link">View Case Study <Arrow /></a>
+        <article className="work-feature" data-reveal>
+          <div className="work-feature__media">
+            <Photo
+              name={featured.photo}
+              alt={featured.alt}
+              reveal={false}
+              className="work-feature__photo"
+              sizes="(max-width: 1024px) 100vw, 58vw"
+            />
+            <Badge c={featured} />
+          </div>
+          <div className="work-feature__body">
+            <p className="work-meta">{featured.industry}</p>
+            <h3 className="work-feature__title">{featured.title}</h3>
+            <dl className="work-facts">
+              <div>
+                <dt>Challenge</dt>
+                <dd>{featured.challenge}</dd>
+              </div>
+              <div>
+                <dt>Solution</dt>
+                <dd>{featured.solution}</dd>
+              </div>
+              {hasResult(featured) && (
+                <div>
+                  <dt>Result</dt>
+                  <dd className="work-result">{featured.result}</dd>
+                </div>
+              )}
+            </dl>
+            <Tech items={featured.tech} />
+            <a className="work-link" href="#contact">
+              Discuss a similar project <Arrow />
+            </a>
           </div>
         </article>
 
-        <div className="cases__more">
-          {rest.map((c) => (
-            <article key={c.title} className="case" data-reveal>
-              <Photo name={c.photo} alt={c.alt} reveal={false} className="case__photo" sizes="(max-width: 760px) 100vw, 50vw" />
-              <h3 className="h3 case__title">{c.title}</h3>
-              <Facts c={c} />
-              <a href="#contact" className="link">View Case Study <Arrow /></a>
-            </article>
+        <div className="work-grid">
+          {rest.map((c, i) => (
+            // reveal sits on a wrapper so it doesn't fight the card's own hover transition
+            <div key={c.title} data-reveal style={{ '--d': `${i * 0.08}s` }}>
+              <article className="work-card">
+                <div className="work-card__media">
+                  <Photo
+                    name={c.photo}
+                    alt={c.alt}
+                    reveal={false}
+                    className="work-card__photo"
+                    sizes="(max-width: 760px) 100vw, 50vw"
+                  />
+                  <Badge c={c} />
+                </div>
+                <div className="work-card__body">
+                  <p className="work-meta">{c.industry}</p>
+                  <h3 className="work-card__title">{c.title}</h3>
+                  <p className="work-card__text">{c.solution}</p>
+                  {hasResult(c) && <p className="work-result">{c.result}</p>}
+                  <Tech items={c.tech} />
+                  <a className="work-link" href="#contact">
+                    Discuss a similar project <Arrow />
+                  </a>
+                </div>
+              </article>
+            </div>
           ))}
         </div>
       </div>

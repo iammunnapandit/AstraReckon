@@ -1,9 +1,7 @@
 import BrandIcon from '../components/BrandIcons'
 import Logo from '../components/Logo'
-import { Arrow, IconArrowUp, IconMail } from '../components/Icons'
+import { IconArrowUp } from '../components/Icons'
 import { INDUSTRIES, SERVICES } from '../data/content'
-
-const EMAIL = 'astrareckon@gmail.com'
 
 // Links to pages that don't exist yet (Insights, Careers, legal) point to the top for now.
 const COLUMNS = [
@@ -30,24 +28,6 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        {/* id="contact" lives here while FinalCta is hidden — move it back when FinalCta returns */}
-        <div className="footer__cta" id="contact">
-          <div>
-            <p className="eyebrow footer__eyebrow">Start a project</p>
-            <h2 className="footer__cta-title">
-              Have a project in mind? <span>Let’s build it together.</span>
-            </h2>
-          </div>
-          <div className="footer__cta-actions">
-            <a className="btn btn--gold" href={`mailto:${EMAIL}?subject=New%20project`}>
-              Start a conversation <Arrow />
-            </a>
-            <a className="footer__mail" href={`mailto:${EMAIL}`}>
-              <IconMail className="icon" /> {EMAIL}
-            </a>
-          </div>
-        </div>
-
         <div className="footer__top">
           <div className="footer__brand">
             <Logo light />

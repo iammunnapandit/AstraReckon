@@ -355,6 +355,18 @@ button {
   background: var(--gold-light);
 }
 
+/* Quiet companion to the gold button on navy surfaces */
+.btn--outline-light {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+}
+
 .btn--sm {
   height: 40px;
   padding: 0 16px;
