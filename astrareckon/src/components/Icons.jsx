@@ -67,6 +67,71 @@ export function Sparkle({ className = 'icon' }) {
   )
 }
 
+// Practice icons for the About section
+export function IconCode({ className = 'icon' }) {
+  return (
+    <svg className={className} {...base}>
+      <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+    </svg>
+  )
+}
+
+export function IconLayers({ className = 'icon' }) {
+  return (
+    <svg className={className} {...base}>
+      <path d="M12 3 2.5 8 12 13l9.5-5L12 3Z" />
+      <path d="m2.5 12.5 9.5 5 9.5-5" />
+      <path d="m2.5 17 9.5 5 9.5-5" />
+    </svg>
+  )
+}
+
+export function IconWorkflow({ className = 'icon' }) {
+  return (
+    <svg className={className} {...base}>
+      <rect x="3" y="3" width="8" height="8" rx="2" />
+      <rect x="13" y="13" width="8" height="8" rx="2" />
+      <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+    </svg>
+  )
+}
+
+export function IconTrendUp({ className = 'icon' }) {
+  return (
+    <svg className={className} {...base}>
+      <path d="M22 7 13.5 15.5l-5-5L2 17" />
+      <path d="M16 7h6v6" />
+    </svg>
+  )
+}
+
+export function IconDevices({ className = 'icon' }) {
+  return (
+    <svg className={className} {...base}>
+      <path d="M14 16H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2" />
+      <path d="M7 20h6M10 16v4" />
+      <rect x="16" y="10" width="6" height="11" rx="1.5" />
+    </svg>
+  )
+}
+
+export function IconCompass({ className = 'icon' }) {
+  return (
+    <svg className={className} {...base}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z" />
+    </svg>
+  )
+}
+
+export function IconArrowUp({ className = 'icon' }) {
+  return (
+    <svg className={className} {...base}>
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  )
+}
+
 // Plus that becomes a minus: the vertical stroke is hidden when the parent is open.
 export function IconPlusMinus({ className = 'icon' }) {
   return (

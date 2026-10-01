@@ -1,40 +1,59 @@
 // Homepage copy. Edit here — sections read from these lists.
 // Items marked `placeholder` must be replaced with real, verified content before launch.
 
+// `summary` and `tags` (capabilities) appear on the service panels — keep them to work AstraReckon delivers.
 export const SERVICES = [
   {
     title: 'Custom Software Development',
     text: 'Build scalable software tailored to your business.',
+    summary:
+      'From internal tools to customer-facing platforms, we design and engineer software around the way your business actually works — built to scale as you grow.',
+    tags: ['Web applications', 'APIs & integrations', 'Cloud-native'],
     photo: 'svc-software',
     alt: 'Software engineer working across multiple monitors of application code',
   },
   {
     title: 'ERP Development',
     text: 'Connect finance, operations, inventory and business processes.',
+    summary:
+      'We implement and tailor ERP systems that bring finance, operations, inventory and reporting together into one connected source of truth.',
+    tags: ['Finance & accounting', 'Inventory & operations', 'Custom modules'],
     photo: 'svc-erp',
     alt: 'Business analytics dashboard with revenue and operations charts on a laptop',
   },
   {
     title: 'Business Automation',
     text: 'Automate repetitive workflows and improve operational efficiency.',
+    summary:
+      'We map repetitive processes and replace them with reliable automated workflows, so your team spends its time on the work that matters.',
+    tags: ['Workflow automation', 'AI automation', 'System integrations'],
     photo: 'svc-automation',
     alt: 'Engineer programming an automated production system',
   },
   {
     title: 'SEO & Digital Growth',
     text: 'Improve online visibility and convert digital traffic into business growth.',
+    summary:
+      'We improve how customers find you online — technical SEO, content and analytics working together to turn traffic into enquiries.',
+    tags: ['Technical SEO', 'Content strategy', 'Analytics & reporting'],
     photo: 'svc-seo',
     alt: 'Website analytics dashboard showing traffic, sessions and conversion data',
   },
   {
     title: 'Web & Mobile Development',
     text: 'Build modern web and mobile experiences.',
+    summary:
+      'Fast, accessible websites and mobile apps with clean interfaces — built on modern frameworks and designed around real users.',
+    tags: ['React / Next.js', 'iOS & Android', 'UI / UX design'],
     photo: 'svc-web-mobile',
     alt: 'Mobile app in hand with the matching desktop web application behind it',
   },
   {
     title: 'Technology Consulting',
     text: 'Create technology strategies aligned with business objectives.',
+    summary:
+      'Clear advice on architecture, platforms and roadmaps, so every technology investment lines up with what the business is trying to achieve.',
+    tags: ['Technology strategy', 'Architecture reviews', 'Digital roadmaps'],
     photo: 'svc-consulting',
     alt: 'Technology consultant mapping system architecture on a whiteboard',
   },

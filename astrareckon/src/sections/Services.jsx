@@ -1,60 +1,102 @@
-import { useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Arrow } from '../components/Icons'
 import Photo from '../components/Photo'
 import { SERVICES } from '../data/content'
 
-// Editorial list. On desktop, hovering or focusing a row swaps the photo in the sticky column.
+const EMAIL = 'astrareckon@gmail.com'
+const pad = (n) => String(n).padStart(2, '0')
+
+// Stacked service panels: each one sticks below the header and the next slides up over it.
+// As a panel is covered it eases back (slight scale + shade) so the stack reads in depth.
 export default function Services() {
-  const [active, setActive] = useState(0)
+  const listRef = useRef(null)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const items = [...listRef.current.children]
+    let raf = 0
+
+    const update = () => {
+      raf = 0
+      for (let i = 0; i < items.length - 1; i++) {
+        const cur = items[i].getBoundingClientRect()
+        const next = items[i + 1].getBoundingClientRect()
+        // 0 while the next panel is below this one, 1 once it fully covers it
+        const cover = Math.min(1, Math.max(0, (cur.bottom - next.top) / cur.height))
+        items[i].style.setProperty('--cover', cover.toFixed(3))
+      }
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
 
   return (
-    <section className="section" id="services">
+    <section className="section services" id="services">
       <div className="container">
-        <div className="grid head">
-          <div className="head__main">
-            <p className="label" data-reveal>Our services</p>
-            <h2 className="h2" data-reveal style={{ '--d': '.05s' }}>From business challenges to technology solutions.</h2>
+        <div className="grid services__head">
+          <div className="services__intro">
+            <p className="eyebrow" data-reveal>Our Services</p>
+            <h2 className="h2" data-reveal style={{ '--d': '.05s' }}>
+              From business challenges to <span className="accent">technology solutions.</span>
+            </h2>
           </div>
-          <p className="lead head__aside" data-reveal style={{ '--d': '.1s' }}>
-            Six ways we help businesses build, connect and grow with technology.
+          <p className="lead services__aside" data-reveal style={{ '--d': '.1s' }}>
+            Six practices, one team — from the first strategy conversation to long-term support.
           </p>
         </div>
 
-        <div className="grid svc">
-          <ol className="svc__list">
-            {SERVICES.map((s, i) => (
-              <li key={s.title} data-reveal style={{ '--d': `${i * 0.04}s` }}>
-                <a
-                  href="#contact"
-                  className={`svc__row arrow-move ${active === i ? 'is-active' : ''}`}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                >
-                  <span className="svc__num">0{i + 1}</span>
-                  <span className="svc__main">
-                    <span className="h3 svc__title">{s.title}</span>
-                    <span className="svc__text">{s.text}</span>
-                  </span>
-                  <Arrow />
-                </a>
-              </li>
-            ))}
-          </ol>
-
-          <div className="svc__media" aria-hidden="true">
-            <div className="svc__frame">
-              {SERVICES.map((s, i) => (
+        <ol className="svc-stack" ref={listRef}>
+          {SERVICES.map(({ title, summary, tags, photo, alt }, i) => (
+            <li key={title} className="svc-stack__item" style={{ '--i': i }}>
+              <article className="svc-panel">
+                <div className="svc-panel__content">
+                  <p className="svc-panel__index">
+                    <span>{pad(i + 1)}</span> / {pad(SERVICES.length)}
+                  </p>
+                  <h3 className="svc-panel__title">{title}</h3>
+                  <p className="svc-panel__summary">{summary}</p>
+                  <div className="svc-panel__caps">
+                    <p className="svc-panel__label">Capabilities</p>
+                    <ul>
+                      {tags.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <a className="svc-panel__link" href="#contact">
+                    Discuss this service <Arrow />
+                  </a>
+                </div>
                 <Photo
-                  key={s.photo}
-                  name={s.photo}
-                  alt=""
+                  name={photo}
+                  alt={alt}
                   reveal={false}
-                  className={`svc__photo ${active === i ? 'is-active' : ''}`}
-                  sizes="40vw"
+                  className="svc-panel__photo"
+                  sizes="(max-width: 760px) 100vw, 45vw"
                 />
-              ))}
-            </div>
-          </div>
+              </article>
+            </li>
+          ))}
+        </ol>
+
+        <div className="services__cta" data-reveal>
+          <p>
+            <strong>Not sure which service fits?</strong> Tell us about your goals and we’ll recommend the right
+            approach.
+          </p>
+          <a className="btn btn--primary" href={`mailto:${EMAIL}?subject=Consultation%20request`}>
+            Book a consultation <Arrow />
+          </a>
         </div>
       </div>
     </section>

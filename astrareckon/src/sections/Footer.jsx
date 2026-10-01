@@ -1,5 +1,6 @@
+import BrandIcon from '../components/BrandIcons'
 import Logo from '../components/Logo'
-import { Arrow, ArrowUpRight, IconMail } from '../components/Icons'
+import { Arrow, IconArrowUp, IconMail } from '../components/Icons'
 import { INDUSTRIES, SERVICES } from '../data/content'
 
 const EMAIL = 'astrareckon@gmail.com'
@@ -54,8 +55,8 @@ export default function Footer() {
             <ul className="footer__social" aria-label="Social media">
               {SOCIAL.map(([label, href]) => (
                 <li key={label}>
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    {label} <ArrowUpRight className="icon" />
+                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+                    <BrandIcon name={label} />
                   </a>
                 </li>
               ))}
@@ -76,10 +77,15 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p>© 2026 AstraReckon. All rights reserved.</p>
-          <ul className="footer__links">
-            <li><a href="#top">Privacy Policy</a></li>
-            <li><a href="#top">Terms of Service</a></li>
-          </ul>
+          <div className="footer__bottom-end">
+            <ul className="footer__links">
+              <li><a href="#top">Privacy Policy</a></li>
+              <li><a href="#top">Terms of Service</a></li>
+            </ul>
+            <a className="footer__totop" href="#top" aria-label="Back to top">
+              <IconArrowUp />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

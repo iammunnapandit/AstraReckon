@@ -3,8 +3,8 @@ import Header from './components/Header'
 import useReveal from './hooks/useReveal'
 import Hero from './sections/Hero'
 import About from './sections/About'
-// Temporarily hidden while Header, Hero, About and Footer are finalised — uncomment to restore.
-// import Services from './sections/Services'
+import Services from './sections/Services'
+// Temporarily hidden while the sections above and the Footer are finalised — uncomment to restore.
 // import Why from './sections/Why'
 // import Expertise from './sections/Expertise'
 // import Process from './sections/Process'
@@ -25,9 +25,9 @@ export default function App() {
       <main id="main">
         <Hero />
         <About />
+        <Services />
         {/* Temporarily hidden — uncomment together with the imports above.
             When restoring FinalCta, remove id="contact" from the footer CTA band (Footer.jsx).
-        <Services />
         <Why />
         <Expertise />
         <Process />
