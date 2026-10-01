@@ -104,8 +104,8 @@ export const CASE_STUDIES = [
     solution: 'A custom ERP unifying sales, inventory, procurement, finance and analytics.',
     tech: ['React', 'Node.js', 'PostgreSQL', 'AWS'],
     result: '[Verified outcome, e.g. XX% faster month-end close]',
-    photo: 'case-erp',
-    alt: 'ERP analytics dashboard with sales and inventory reporting',
+    photo: 'work-manufacturing',
+    alt: 'Robotic arms assembling car bodies on a factory production line',
   },
   {
     placeholder: true,
@@ -115,8 +115,8 @@ export const CASE_STUDIES = [
     solution: 'A web application automating client onboarding, billing and reporting.',
     tech: ['Next.js', 'Python', 'MySQL', 'Azure'],
     result: '[Verified outcome, e.g. XX hours saved per week]',
-    photo: 'case-software',
-    alt: 'Business web application showing revenue workflows on a laptop',
+    photo: 'work-software',
+    alt: 'Business web application dashboard showing revenue and billing figures on a laptop',
   },
   {
     placeholder: true,
@@ -126,8 +126,8 @@ export const CASE_STUDIES = [
     solution: 'Technical SEO, content strategy and conversion analytics.',
     tech: ['Technical SEO', 'Google Analytics', 'Search Console'],
     result: '[Verified outcome, e.g. XX% growth in organic traffic]',
-    photo: 'case-seo',
-    alt: 'Marketing analytics screens showing CTR, cost per conversion and quality score',
+    photo: 'work-ecommerce',
+    alt: 'Customer receiving an online order delivered in a cardboard parcel',
   },
 ]
 
