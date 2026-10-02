@@ -6,9 +6,9 @@ const pad = (n) => String(n).padStart(2, '0')
 
 // What every engagement includes — same commitments as the FAQ answers
 const ASSURANCES = [
-  ['Clear estimates', 'Fixed-scope or phased, agreed before any build begins.'],
-  ['Short iterations', 'Working software early, with priorities you can steer.'],
-  ['Support after launch', 'Monitoring, updates and improvements as you grow.'],
+  ['Clear scope', 'Agree priorities and delivery approach around your requirements.'],
+  ['Collaborative delivery', 'Review progress and guide decisions as the solution takes shape.'],
+  ['Support after launch', 'Plan enhancements and improvements around your evolving needs.'],
 ]
 
 // Timeline whose connecting line fills (blue → gold) as the section scrolls into view;
@@ -56,11 +56,11 @@ export default function Process() {
           <div className="sec-head__main">
             <p className="eyebrow" data-reveal>Our Process</p>
             <h2 className="h2" data-reveal style={{ '--d': '.05s' }}>
-              From idea to <span className="accent">impact.</span>
+              From Business Problem to <span className="accent">Business Solution.</span>
             </h2>
           </div>
           <p className="lead sec-head__aside" data-reveal style={{ '--d': '.1s' }}>
-            A clear, collaborative delivery model — so you always know what is being built, why, and what comes next.
+            Understand the process, identify opportunities, plan the approach, build and integrate, then support continued improvement.
           </p>
         </div>
 

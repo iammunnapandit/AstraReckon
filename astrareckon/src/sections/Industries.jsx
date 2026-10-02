@@ -15,13 +15,13 @@ export default function Industries() {
       <div className="container">
         <div className="grid sec-head">
           <div className="sec-head__main">
-            <p className="eyebrow" data-reveal>Industries We Serve</p>
+            <p className="eyebrow" data-reveal>Business Domains</p>
             <h2 className="h2" data-reveal style={{ '--d': '.05s' }}>
-              Built for the industries that <span className="accent">keep business moving.</span>
+              Technology Across <span className="accent">Business Domains.</span>
             </h2>
           </div>
           <p className="lead sec-head__aside" data-reveal style={{ '--d': '.1s' }}>
-            We understand how different sectors operate — and build the systems that help them run better.
+            Solutions can be adapted to startups, SMEs, professional services, retail, trading and distribution, manufacturing, real estate, education and other growing businesses.
           </p>
         </div>
 

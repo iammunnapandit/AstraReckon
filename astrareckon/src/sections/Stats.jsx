@@ -5,8 +5,8 @@ export default function Stats() {
     <section className="stats section--alt" aria-labelledby="stats-title">
       <div className="container">
         <div className="stats__head">
-          <h2 id="stats-title" className="label">AstraReckon in numbers</h2>
-          <p className="placeholder-note">Replace XX with verified figures</p>
+          <h2 id="stats-title" className="label">How We Work</h2>
+          <p className="placeholder-note">Business-focused technology capabilities</p>
         </div>
         <ul className="stats__row">
           {STATS.map(([n, label], i) => (

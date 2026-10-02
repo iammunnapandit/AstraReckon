@@ -3,7 +3,6 @@ import { Arrow } from '../components/Icons'
 import Photo from '../components/Photo'
 import { SERVICES } from '../data/content'
 
-const EMAIL = 'astrareckon@gmail.com'
 const pad = (n) => String(n).padStart(2, '0')
 
 // Stacked service panels: each one sticks below the header and the next slides up over it.
@@ -47,11 +46,11 @@ export default function Services() {
           <div className="services__intro">
             <p className="eyebrow" data-reveal>Our Services</p>
             <h2 className="h2" data-reveal style={{ '--d': '.05s' }}>
-              From business challenges to <span className="accent">technology solutions.</span>
+              Technology Solutions for <span className="accent">Modern Businesses.</span>
             </h2>
           </div>
           <p className="lead services__aside" data-reveal style={{ '--d': '.1s' }}>
-            Six practices, one team — from the first strategy conversation to long-term support.
+            Our five core areas are custom software and ERP, integration, automation, web and mobile, and practical AI.
           </p>
         </div>
 
@@ -91,11 +90,11 @@ export default function Services() {
 
         <div className="services__cta" data-reveal>
           <p>
-            <strong>Not sure which service fits?</strong> Tell us about your goals and we’ll recommend the right
-            approach.
+            <strong>Not sure where to start?</strong> Tell us what you are trying to solve and we’ll help explore the
+            right technology approach.
           </p>
-          <a className="btn btn--primary" href={`mailto:${EMAIL}?subject=Consultation%20request`}>
-            Book a consultation <Arrow />
+          <a className="btn btn--primary" href="#work">
+            Explore Our Solutions <Arrow />
           </a>
         </div>
       </div>

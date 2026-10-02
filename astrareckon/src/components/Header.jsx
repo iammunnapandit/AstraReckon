@@ -2,15 +2,15 @@ import { useEffect, useState } from 'react'
 import Logo from './Logo'
 import { Arrow, ArrowUpRight, IconClose, IconMail, IconMenu } from './Icons'
 
-const OFFERINGS = ['Custom software', 'ERP', 'Business automation', 'Digital growth']
+const OFFERINGS = ['Custom software', 'System integration', 'Business automation', 'AI & WhatsApp']
 
 const NAV = [
   ['Home', '#top'],
-  ['What We Do', '#services'],
-  ['How We Work', '#process'],
-  ['Industries', '#industries'],
-  ['Our Work', '#work'],
   ['About', '#about'],
+  ['Solutions', '#work'],
+  ['Services', '#services'],
+  ['How We Work', '#process'],
+  ['Contact', '#contact'],
 ]
 
 // Sections without their own nav item light up the closest parent item.
@@ -24,6 +24,7 @@ const SECTION_TO_NAV = {
   industries: '#industries',
   work: '#work',
   testimonials: '#work',
+  contact: '#contact',
 }
 
 const EMAIL = 'astrareckon@gmail.com'
@@ -86,8 +87,8 @@ export default function Header() {
               </a>
             </li>
             <li>
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
-                LinkedIn <ArrowUpRight className="icon topbar__ext" />
+              <a href="#services">
+                Build · Integrate · Automate <ArrowUpRight className="icon topbar__ext" />
               </a>
             </li>
           </ul>
@@ -118,7 +119,7 @@ export default function Header() {
 
           <div className="header__actions">
             <a href="#contact" className="btn btn--primary btn--sm header__cta">
-              Let’s Talk <Arrow />
+              Talk to Our Experts <Arrow />
             </a>
             <button
               type="button"
@@ -155,7 +156,7 @@ export default function Header() {
 
           <div className="mobile-menu__foot">
             <a href="#contact" className="btn btn--primary" onClick={close}>
-              Let’s Talk <Arrow />
+              Talk to Our Experts <Arrow />
             </a>
             <div className="mobile-menu__contact">
               <span className="label">Contact</span>

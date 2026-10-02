@@ -1,11 +1,10 @@
 import { Arrow, IconCheck } from '../components/Icons'
-import { DIFFERENTIATORS } from '../data/content'
 import HeroBackground from '../components/HeroBackground'
 // Previous video background — swap back by restoring this import and the <video> below.
 // import heroVideo from '../assets/video/abstract-background.mp4'
 
-// Three of the differentiators, shown as a short proof row under the CTAs
-const PROOF = [0, 1, 4].map((i) => DIFFERENTIATORS[i][0])
+// The three-step supporting line from the approved business positioning.
+const PROOF = ['Understand the problem', 'Design the solution', 'Build for growth']
 
 export default function Hero() {
   return (
@@ -26,18 +25,18 @@ export default function Hero() {
 
       <div className="container hero__inner">
         <p className="eyebrow" data-reveal>
-          Technology consulting &amp; software engineering
+          Business technology solutions
         </p>
         <h1 className="hero__title" data-reveal style={{ '--d': '.05s' }}>
-          Technology that moves your business <span className="hero__accent">forward.</span>
+          Simplify Your Business. <span className="hero__accent">Automate What Slows You Down.</span>
         </h1>
         <p className="hero__lead" data-reveal style={{ '--d': '.1s' }}>
-          AstraReckon helps businesses build, modernize and scale with custom software, ERP solutions, automation and
-          digital technology.
+          AstraReckon turns complex, manual processes into connected digital solutions through custom software, system
+          integration, business automation, ERP and practical AI.
         </p>
         <div className="hero__ctas" data-reveal style={{ '--d': '.15s' }}>
-          <a className="btn btn--primary" href="#contact">Get Started <Arrow /></a>
-          <a className="btn btn--secondary" href="#services">Explore Our Services</a>
+          <a className="btn btn--primary" href="#contact">Talk to Our Experts <Arrow /></a>
+          <a className="btn btn--secondary" href="#services">Explore Our Solutions</a>
         </div>
         <ul className="hero__proof" data-reveal style={{ '--d': '.2s' }}>
           {PROOF.map((p) => (

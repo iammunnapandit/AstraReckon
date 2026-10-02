@@ -3,26 +3,20 @@ import Logo from '../components/Logo'
 import { IconArrowUp } from '../components/Icons'
 import { INDUSTRIES, SERVICES } from '../data/content'
 
-// Links to pages that don't exist yet (Insights, Careers, legal) point to the top for now.
 const COLUMNS = [
   ['Services', SERVICES.map((s) => [s.title, '#services'])],
   ['Company', [
+    ['Home', '#top'],
     ['About', '#about'],
-    ['Our Process', '#process'],
-    ['Case Studies', '#work'],
-    ['Insights', '#top'],
-    ['Careers', '#top'],
-    ['FAQ', '#faq'],
+    ['Solutions', '#work'],
+    ['Services', '#services'],
+    ['How We Work', '#process'],
+    ['Contact', '#contact'],
   ]],
   ['Industries', INDUSTRIES.map(([name]) => [name, '#industries'])],
 ]
 
-const SOCIAL = [
-  ['LinkedIn', 'https://www.linkedin.com/'],
-  ['X', 'https://x.com/'],
-  ['Instagram', 'https://www.instagram.com/'],
-  ['Facebook', 'https://www.facebook.com/'],
-]
+const SOCIAL = []
 
 export default function Footer() {
   return (
@@ -31,7 +25,7 @@ export default function Footer() {
         <div className="footer__top">
           <div className="footer__brand">
             <Logo />
-            <p>A technology partner helping businesses build, modernize, automate and grow.</p>
+            <p>AstraReckon simplifies complex business processes with custom software, ERP, system integration, automation and practical AI solutions.</p>
             <ul className="footer__social" aria-label="Social media">
               {SOCIAL.map(([label, href]) => (
                 <li key={label}>
@@ -60,7 +54,7 @@ export default function Footer() {
           <div className="footer__bottom-end">
             <ul className="footer__links">
               <li><a href="#top">Privacy Policy</a></li>
-              <li><a href="#top">Terms of Service</a></li>
+              <li><a href="#top">Terms &amp; Conditions</a></li>
             </ul>
             <a className="footer__totop" href="#top" aria-label="Back to top">
               <IconArrowUp />

@@ -25,27 +25,28 @@ export default function About() {
           />
           <figure className="about__badge">
             <Sparkle className="icon about__badge-star" />
-            <blockquote>Growth through innovation, made simple.</blockquote>
+            <blockquote>Understand the business. Build the right solution.</blockquote>
           </figure>
         </div>
 
         <div className="about__copy">
           <p className="eyebrow" data-reveal>About AstraReckon</p>
           <h2 className="h2" data-reveal style={{ '--d': '.05s' }}>
-            Technology built around <span className="accent">your business.</span>
+            Technology Built Around <span className="accent">Your Business.</span>
           </h2>
           <p className="lead" data-reveal style={{ '--d': '.1s' }}>
-            AstraReckon is a technology consulting and software engineering company. We design, build and modernize
-            the software businesses run on — custom applications, ERP systems, automation and digital platforms.
+            AstraReckon helps businesses simplify operations, automate repetitive processes, connect existing systems
+            and build software around the way they actually work.
           </p>
           <p className="body" data-reveal style={{ '--d': '.15s' }}>
-            We work as an extension of your team: understanding the business first, engineering the right solution,
-            and staying on as a long-term partner as you grow.
+            We work with businesses managing manual processes, spreadsheets, disconnected systems or software that no
+            longer fits. We understand the problem first, choose a practical approach and improve the solution as the
+            business grows.
           </p>
 
           <div className="about__actions" data-reveal style={{ '--d': '.2s' }}>
-            <a className="btn btn--primary" href={`mailto:${EMAIL}`}>
-              Talk to our team <Arrow />
+            <a className="btn btn--primary" href="#services">
+              Discover AstraReckon <Arrow />
             </a>
             <a className="about__mail" href={`mailto:${EMAIL}`}>
               <IconMail /> {EMAIL}

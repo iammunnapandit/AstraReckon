@@ -30,11 +30,10 @@ export default function Why() {
         <div className="why__intro">
           <p className="eyebrow" data-reveal>Why AstraReckon</p>
           <h2 className="h2" data-reveal style={{ '--d': '.05s' }}>
-            Technology that delivers <span className="accent">beyond the code.</span>
+            More Than a <span className="accent">Technology Vendor.</span>
           </h2>
           <p className="lead" data-reveal style={{ '--d': '.1s' }}>
-            Good software comes from understanding the business as well as the technology. That is how we work on
-            every engagement.
+            We understand your business process first, then recommend practical technology for the real need and future growth.
           </p>
           <Photo
             name="why"

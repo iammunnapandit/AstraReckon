@@ -1,179 +1,196 @@
-// Homepage copy. Edit here — sections read from these lists.
-// Items marked `placeholder` must be replaced with real, verified content before launch.
+// Homepage copy aligned with AstraReckon's approved business positioning.
 
-// `summary` and `tags` (capabilities) appear on the service panels — keep them to work AstraReckon delivers.
+// Five primary solution areas, with ERP and business applications shown as a related offering.
 export const SERVICES = [
   {
-    title: 'Custom Software Development',
-    text: 'Build scalable software tailored to your business.',
+    title: 'Custom Business Software',
+    text: 'Purpose-built applications for the way your business works.',
     summary:
-      'From internal tools to customer-facing platforms, we design and engineer software around the way your business actually works — built to scale as you grow.',
-    tags: ['Web applications', 'APIs & integrations', 'Cloud-native'],
+      'We design business software around your workflows, users and goals, including applications for CRM, HR, inventory, payroll, sales and reporting.',
+    tags: ['Custom applications', 'Business dashboards', 'Built around your process'],
     photo: 'svc-software',
     alt: 'Software engineer working across multiple monitors of application code',
   },
   {
-    title: 'ERP Development',
-    text: 'Connect finance, operations, inventory and business processes.',
+    title: 'System Integration',
+    text: 'Connect applications, systems and business data.',
     summary:
-      'We implement and tailor ERP systems that bring finance, operations, inventory and reporting together into one connected source of truth.',
-    tags: ['Finance & accounting', 'Inventory & operations', 'Custom modules'],
-    photo: 'svc-erp',
-    alt: 'Business analytics dashboard with revenue and operations charts on a laptop',
+      'Connect existing ERP, CRM and third-party applications through APIs, data synchronization and coordinated workflows.',
+    tags: ['API integration', 'ERP / CRM connections', 'Data synchronization'],
+    photo: 'svc-consulting',
+    alt: 'Technology team mapping connected business systems on a whiteboard',
   },
   {
     title: 'Business Automation',
-    text: 'Automate repetitive workflows and improve operational efficiency.',
+    text: 'Reduce repetitive work with practical workflow automation.',
     summary:
-      'We map repetitive processes and replace them with reliable automated workflows, so your team spends its time on the work that matters.',
-    tags: ['Workflow automation', 'AI automation', 'System integrations'],
+      'We map manual processes and automate suitable tasks through approvals, notifications, data entry and connected workflows.',
+    tags: ['Workflow automation', 'Approvals & notifications', 'WhatsApp workflows'],
     photo: 'svc-automation',
     alt: 'Engineer programming an automated production system',
   },
   {
-    title: 'SEO & Digital Growth',
-    text: 'Improve online visibility and convert digital traffic into business growth.',
+    title: 'Web & Mobile Applications',
+    text: 'Build digital applications for customers and teams.',
     summary:
-      'We improve how customers find you online — technical SEO, content and analytics working together to turn traffic into enquiries.',
-    tags: ['Technical SEO', 'Content strategy', 'Analytics & reporting'],
-    photo: 'svc-seo',
-    alt: 'Website analytics dashboard showing traffic, sessions and conversion data',
-  },
-  {
-    title: 'Web & Mobile Development',
-    text: 'Build modern web and mobile experiences.',
-    summary:
-      'Fast, accessible websites and mobile apps with clean interfaces — built on modern frameworks and designed around real users.',
-    tags: ['React / Next.js', 'iOS & Android', 'UI / UX design'],
+      'Create business websites, web applications, customer and employee portals, mobile apps and e-commerce platforms.',
+    tags: ['Business websites', 'Web applications', 'Mobile applications'],
     photo: 'svc-web-mobile',
     alt: 'Mobile app in hand with the matching desktop web application behind it',
   },
   {
-    title: 'Technology Consulting',
-    text: 'Create technology strategies aligned with business objectives.',
+    title: 'AI & WhatsApp Automation',
+    text: 'Apply conversational AI to useful business workflows.',
     summary:
-      'Clear advice on architecture, platforms and roadmaps, so every technology investment lines up with what the business is trying to achieve.',
-    tags: ['Technology strategy', 'Architecture reviews', 'Digital roadmaps'],
-    photo: 'svc-consulting',
-    alt: 'Technology consultant mapping system architecture on a whiteboard',
+      'Explore AI assistants, customer support, lead capture and WhatsApp workflows based on your business requirements.',
+    tags: ['AI assistants', 'Customer support', 'WhatsApp automation'],
+    photo: 'svc-seo',
+    alt: 'Business dashboard displaying operational metrics and reporting data',
+  },
+  {
+    title: 'ERP & Business Applications',
+    text: 'Bring essential business operations into a connected system.',
+    summary:
+      'Develop, customize, integrate or support ERP and business applications based on your operational requirements.',
+    tags: ['ERP & CRM', 'HR and inventory', 'Sales and reporting'],
+    photo: 'svc-erp',
+    alt: 'Business analytics dashboard with revenue and operations charts on a laptop',
   },
 ]
 
 export const DIFFERENTIATORS = [
-  ['Business-first thinking', 'We start with how your business works and what it needs to achieve — then choose the technology.'],
-  ['Engineering excellence', 'Senior engineers, code review and automated testing on every project, not just the large ones.'],
-  ['Scalable architecture', 'Systems designed to handle more users, data and integrations as the business grows.'],
-  ['Transparent collaboration', 'Short iterations, working software early and a clear view of progress, budget and risk.'],
-  ['Long-term partnership', 'We stay after launch to support, maintain and improve what we built together.'],
+  ['Business-first thinking', 'We understand your process, challenge and objective before recommending technology.'],
+  ['Solutions built around you', 'We design around your actual requirements instead of forcing your business into a predefined system.'],
+  ['Integration over isolation', 'We connect applications, data and workflows so your systems work together.'],
+  ['Practical technology', 'We focus on useful, maintainable solutions that address a real business need and can grow with you.'],
+  ['Long-term partnership', 'Support, enhancements and optimization can continue after launch.'],
 ]
 
-// Keep to technologies AstraReckon actually delivers with.
+// Capabilities rather than unverified vendor or technology claims.
 export const EXPERTISE = [
-  ['Frontend & Backend', ['React', 'Next.js', 'Node.js', 'Python', '.NET', 'Java']],
-  ['Mobile', ['React Native', 'Flutter', 'iOS', 'Android']],
-  ['Cloud & DevOps', ['AWS', 'Azure', 'Google Cloud', 'Docker', 'Kubernetes', 'CI/CD']],
-  ['AI / ML', ['Machine Learning', 'Generative AI', 'AI Automation', 'Intelligent Systems']],
-  ['Database & APIs', ['PostgreSQL', 'MySQL', 'MongoDB', 'REST APIs', 'GraphQL']],
+  ['Web & Frontend', ['Business websites', 'Web applications']],
+  ['Backend & APIs', ['Business applications', 'System integration']],
+  ['Mobile', ['Android applications', 'iOS applications']],
+  ['Cloud & Data', ['Business data', 'Dashboards & reporting']],
+  ['AI & Automation', ['AI assistants', 'Workflow automation', 'WhatsApp workflows']],
 ]
 
+// Eight approved phases summarized into the existing six timeline entries.
 export const PROCESS = [
-  ['Discovery', 'Understand the business, users, systems and goals.'],
-  ['Strategy & Planning', 'Define scope, architecture, roadmap and budget.'],
-  ['Design', 'Shape user journeys, interfaces and system design.'],
-  ['Development', 'Build in short, transparent iterations.'],
-  ['Testing', 'Verify quality, security and performance.'],
-  ['Launch & Support', 'Go live, monitor, maintain and improve.'],
+  ['Discover', 'Understand the business, current processes, users, systems and objectives.'],
+  ['Analyse & Plan', 'Identify opportunities, priorities, scope, integrations and a delivery approach.'],
+  ['Design', 'Shape intuitive user experiences and practical business workflows.'],
+  ['Build & Integrate', 'Develop, connect and configure the solution in manageable stages.'],
+  ['Test & Validate', 'Check functionality, integrations, performance, usability and reliability.'],
+  ['Launch & Improve', 'Deploy the solution, support the transition and continue improving it.'],
 ]
 
 export const INDUSTRIES = [
-  ['Healthcare', 'Clinical and operational systems that keep care connected.', 'ind-healthcare', 'Doctor using a smartphone for digital healthcare'],
-  ['Finance', 'Reliable financial platforms, analytics and reporting.', 'ind-finance', 'Financial market analytics on a trading screen'],
-  ['E-commerce', 'Commerce platforms built to convert and scale.', 'ind-ecommerce', 'Customer completing an online purchase with a card and laptop'],
-  ['Education', 'Digital learning platforms for students and institutions.', 'ind-education', 'Student joining an online class on a laptop'],
-  ['Real Estate', 'Property technology, listings and portfolio analytics.', 'ind-real-estate', 'Modern architect-designed home at dusk'],
-  ['Startups / SMEs', 'Products and systems for fast-growing businesses.', 'ind-startups', 'Small team building a digital product together'],
+  ['Startups & SMEs', 'Adaptable technology for growing teams and evolving business processes.', 'ind-startups', 'Growing business team planning a digital product'],
+  ['Professional Services', 'Connected workflows for client delivery, operations and reporting.', 'about-city', 'Corporate office buildings representing professional services'],
+  ['Retail & E-commerce', 'Digital tools for commerce, customer journeys and day-to-day operations.', 'ind-ecommerce', 'Customer completing an online purchase with a card and laptop'],
+  ['Trading & Distribution', 'Connected information for sales, inventory and distribution workflows.', 'work-ecommerce', 'A delivered online order representing commerce and distribution'],
+  ['Manufacturing', 'Business applications that support operational processes and information flow.', 'work-manufacturing', 'Robotic arms assembling car bodies on a factory production line'],
+  ['Other Growing Businesses', 'Solutions can also be adapted to real estate, education and other business domains.', 'process', 'Business team reviewing a project plan and workflow'],
 ]
 
-// Demonstration projects — shown with a clear label. Replace with real, approved client work.
+// These are illustrative concepts, not claimed client projects or outcomes.
 export const CASE_STUDIES = [
   {
     placeholder: true,
-    title: 'Custom ERP platform',
-    industry: 'Manufacturing',
-    challenge: 'Finance, inventory and sales ran on disconnected tools and spreadsheets.',
-    solution: 'A custom ERP unifying sales, inventory, procurement, finance and analytics.',
-    tech: ['React', 'Node.js', 'PostgreSQL', 'AWS'],
-    result: '[Verified outcome, e.g. XX% faster month-end close]',
+    title: 'Business Process Automation Platform',
+    industry: 'Business operations',
+    challenge: 'Manual processes, spreadsheets and repetitive operational tasks.',
+    solution: 'Centralized workflows, approvals, notifications and dashboards to improve visibility and reduce manual effort.',
+    tech: ['Workflow automation', 'Approvals & notifications', 'Dashboards'],
+    result: '',
     photo: 'work-manufacturing',
     alt: 'Robotic arms assembling car bodies on a factory production line',
   },
   {
     placeholder: true,
-    title: 'Custom business software',
-    industry: 'Professional services',
-    challenge: 'Manual, paper-based workflows slowed delivery and hid performance.',
-    solution: 'A web application automating client onboarding, billing and reporting.',
-    tech: ['Next.js', 'Python', 'MySQL', 'Azure'],
-    result: '[Verified outcome, e.g. XX hours saved per week]',
+    title: 'Integrated CRM & Lead Management',
+    industry: 'Sales operations',
+    challenge: 'Customer and lead information spread across multiple channels.',
+    solution: 'A centralized CRM concept with automated follow-ups, dashboards and communication integration for a more structured sales process.',
+    tech: ['CRM integration', 'Automated follow-ups', 'Sales dashboards'],
+    result: '',
     photo: 'work-software',
     alt: 'Business web application dashboard showing revenue and billing figures on a laptop',
   },
   {
     placeholder: true,
-    title: 'SEO & digital growth',
-    industry: 'E-commerce',
-    challenge: 'Strong products, but low organic visibility and weak conversion.',
-    solution: 'Technical SEO, content strategy and conversion analytics.',
-    tech: ['Technical SEO', 'Google Analytics', 'Search Console'],
-    result: '[Verified outcome, e.g. XX% growth in organic traffic]',
+    title: 'AI-Powered Customer Support Assistant',
+    industry: 'Customer support',
+    challenge: 'Teams spend time answering repetitive customer questions.',
+    solution: 'An AI assistant concept connected to approved business information and workflows for faster support responses.',
+    tech: ['AI assistant', 'Business knowledge', 'Support workflows'],
+    result: '',
     photo: 'work-ecommerce',
     alt: 'Customer receiving an online order delivered in a cardboard parcel',
   },
 ]
 
-// Placeholder testimonials — replace only with real, approved client quotes.
-export const TESTIMONIALS = [1, 2, 3].map((n) => ({
-  quote: 'Add a verified client testimonial here — a short quote about the problem solved and the result achieved.',
-  name: `[Client name ${n}]`,
-  role: '[Role]',
-  company: '[Company]',
-}))
+export const TESTIMONIALS = [
+  {
+    quote:
+      'Successful technology projects begin with understanding the business problem and continue through reliable delivery, support and continuous improvement.',
+    name: 'Built Around Client Success',
+    role: 'AstraReckon approach',
+    company: 'Business technology solutions',
+  },
+]
 
-// Placeholders — replace XX with verified AstraReckon figures.
 export const STATS = [
-  ['XX+', 'Projects delivered'],
-  ['XX+', 'Clients'],
-  ['XX+', 'Years of experience'],
-  ['XX+', 'Team members'],
+  ['Business-first', 'solutions'],
+  ['Connected', 'systems'],
+  ['Practical', 'automation'],
+  ['Ongoing', 'improvement'],
 ]
 
 export const FAQ = [
   [
-    'What type of software does AstraReckon develop?',
-    'Custom business software, ERP systems, web and mobile applications, workflow automation and integrations, plus the websites and digital platforms that support SEO and growth.',
+    'What type of businesses do you work with?',
+    'We work with startups, SMEs and growing businesses that want to digitize operations, automate repetitive processes, connect existing systems or build custom software around their requirements.',
   ],
   [
-    'How long does a software project take?',
-    'It depends on scope. A focused application or integration can take a few weeks; a full ERP or platform is delivered in phases over several months. You get a timeline after discovery.',
+    'Can you build software specifically for our business process?',
+    'Yes. We can design custom business applications around your workflows, users, requirements and future growth plans.',
   ],
   [
-    'How does the development process work?',
-    'Discovery, strategy and planning, design, development, testing, then launch and support. We work in short iterations so you see working software early and can steer priorities.',
+    'Do you work with existing systems?',
+    'Yes. Where appropriate, we can integrate existing applications, databases and business systems through APIs and other integration approaches rather than replacing everything.',
   ],
   [
-    'How much does custom software development cost?',
-    'Cost depends on scope, complexity and integrations. After a discovery conversation we provide a clear estimate — fixed-scope or phased — before any build begins.',
+    'Can you automate existing manual processes?',
+    'Yes. We first understand the current process and identify repetitive or inefficient activities that can be digitized or automated.',
   ],
   [
-    'Do you provide support and maintenance?',
-    'Yes. We offer ongoing support, monitoring, updates and improvements after launch so your systems stay secure and keep pace with the business.',
+    'Do you provide ERP solutions?',
+    'Yes. We can develop, customize, integrate or support ERP and related business applications depending on the business requirement.',
   ],
   [
-    'What technologies do you work with?',
-    'Modern web, mobile, cloud, data and AI technologies — including React, Next.js, Node.js, Python, .NET, Flutter, AWS, Azure and PostgreSQL. We choose the stack that fits the problem.',
+    'Can you integrate WhatsApp?',
+    'WhatsApp can be integrated into appropriate business workflows for communication, notifications, lead capture, customer interaction and automation, subject to applicable platform requirements.',
   ],
   [
-    'Can AstraReckon integrate with existing systems?',
-    'Yes. We connect new software with your existing ERP, CRM, accounting, e-commerce and third-party tools through APIs and integrations, so data flows without manual work.',
+    'Do you provide AI solutions?',
+    'We can explore practical AI use cases such as chatbots, business assistants, document processing, knowledge assistants and AI-enabled workflows based on the business requirement.',
+  ],
+  [
+    'How long does a project take?',
+    'Timelines depend on scope, complexity, integrations, number of users and requirements. After understanding the requirement, we can propose an appropriate delivery plan.',
+  ],
+  [
+    'Do you provide support after launch?',
+    'Yes. Support, maintenance, enhancements and optimization can be provided based on the project requirements and agreed engagement model.',
+  ],
+  [
+    'Do you offer fixed-price projects?',
+    'Yes, where requirements and scope can be clearly defined. For evolving or complex requirements, a phased or other engagement model may be more appropriate.',
+  ],
+  [
+    'How much does a project cost?',
+    'Pricing depends on scope, functionality, integrations, technology, complexity and delivery requirements. We prefer to understand the business requirement before providing a meaningful estimate.',
   ],
 ]

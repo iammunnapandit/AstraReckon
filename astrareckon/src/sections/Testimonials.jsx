@@ -1,14 +1,14 @@
 import { TESTIMONIALS } from '../data/content'
 
-// Only real, approved quotes belong here. Until then the slots are marked as placeholders.
+// Use the approved client-success statement until genuine, approved testimonials are available.
 export default function Testimonials() {
   const [main, ...others] = TESTIMONIALS
   return (
     <section className="section section--rule" id="testimonials">
       <div className="container grid quotes">
         <div className="quotes__head">
-          <p className="label" data-reveal>Client perspective</p>
-          <p className="placeholder-note" data-reveal>Placeholder — add verified client quotes</p>
+          <p className="label" data-reveal>Built Around Client Success</p>
+          <p className="placeholder-note" data-reveal>Our approach to reliable delivery and ongoing improvement</p>
         </div>
 
         <figure className="quote quote--main" data-reveal>
