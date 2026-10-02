@@ -100,6 +100,10 @@
   height: 38px;
 }
 
+.logo--teamwork {
+  height: 72px;
+}
+
 .header__nav,
 .header__nav ul {
   display: flex;
@@ -2203,7 +2207,10 @@
 }
 
 .footer__brand .logo {
-  height: 40px;
+  height: 52px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #fff;
 }
 
 .footer__brand p {

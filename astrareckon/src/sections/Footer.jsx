@@ -30,7 +30,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <Logo light />
+            <Logo />
             <p>A technology partner helping businesses build, modernize, automate and grow.</p>
             <ul className="footer__social" aria-label="Social media">
               {SOCIAL.map(([label, href]) => (

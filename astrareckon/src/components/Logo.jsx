@@ -1,18 +1,17 @@
-import logo from '../assets/brand/astrareckon-logo.png'
+import teamworkLogo from '../assets/brand/AstraReckon Teamwork Logo.png'
 import logoLight from '../assets/brand/astrareckon-logo-light.png'
-import logoTagline from '../assets/brand/astrareckon-logo-tagline.png'
 
-// Official AstraReckon logo (from the supplied artwork, background removed).
-// Default artwork is for light surfaces; `light` swaps navy for white (gold kept) for dark surfaces.
-export default function Logo({ tagline = false, light = false, className = '' }) {
-  const src = tagline ? logoTagline : light ? logoLight : logo
+// The supplied teamwork logo includes the tagline and has a transparent background.
+// Keep the light variant for dark surfaces where the supplied artwork would lose contrast.
+export default function Logo({ light = false, className = '' }) {
+  const src = light ? logoLight : teamworkLogo
   return (
     <img
-      className={`logo ${tagline ? 'logo--tagline' : ''} ${className}`}
+      className={`logo ${!light ? 'logo--teamwork' : ''} ${className}`}
       src={src}
-      width={tagline ? 1020 : 540}
-      height={tagline ? 231 : 122}
-      alt="AstraReckon"
+      width={light ? 540 : 2172}
+      height={light ? 122 : 724}
+      alt={light ? 'AstraReckon' : 'AstraReckon — Growth through innovation, made simple'}
       decoding="async"
     />
   )
