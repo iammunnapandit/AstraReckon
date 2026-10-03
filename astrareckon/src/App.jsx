@@ -1,4 +1,4 @@
-import './App.css'
+/*  */import './App.css'
 import Header from './components/Header'
 import useReveal from './hooks/useReveal'
 import Hero from './sections/Hero'

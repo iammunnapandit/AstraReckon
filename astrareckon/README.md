@@ -20,19 +20,16 @@ npm run build    # production build → dist/
 - `src/index.css` — design tokens (colour, type scale, 8px spacing, grid), buttons, photo treatment, fade-in
 - `src/App.css` — section layouts and responsive rules
 
-## Direct contact email (Vercel)
+## Contact form (Web3Forms)
 
-The contact form posts to `api/contact.js`, a Vercel Node function that emails submissions to
-`astrareckon@gmail.com` through Gmail SMTP. Before the form can deliver email:
+The contact form submits directly from the browser to Web3Forms. It keeps the existing
+name, company, email, phone / WhatsApp, service, and message fields. The Web3Forms access
+key is client-side by design; create or configure that key for the inbox that should receive
+submissions (`astrareckon@gmail.com`). No Resend or Vercel email environment variables are needed.
 
-1. In the Google account for `astrareckon@gmail.com`, enable 2-Step Verification and create an App Password.
-   Google requires 2-Step Verification for App Passwords: <https://support.google.com/accounts/answer/185833>.
-2. In Vercel, open this project's **Settings > Environment Variables** and add:
-   - `GMAIL_USER` = `astrareckon@gmail.com`
-   - `GMAIL_APP_PASSWORD` = the generated App Password (keep it secret; do not add it to source control)
-3. Apply the variables to Production (and Preview if needed), then redeploy.
-
-Set this app's directory (`astrareckon`) as the Vercel project root if it is not already.
+The submit handler sends the form fields as `FormData`, adds the Web3Forms access key,
+subject, and sender name, and reports success or failure in the form. Web3Forms also receives
+the user's `email` field for replying to the enquiry.
 
 ## Photography
 
@@ -70,7 +67,7 @@ Placeholders are clearly tagged on the page ("Placeholder — replace …").
 - **Testimonials** — real, approved quotes and client logos (`TESTIMONIALS`)
 - **Stats** — replace `XX+` with verified figures (`STATS`)
 - **Tech stack** — keep only technologies AstraReckon actually delivers with (`EXPERTISE`)
-- **Contact** - the form emails `astrareckon@gmail.com` through the Vercel function; direct delivery requires the Vercel environment variables above. Footer email links still use `mailto:`
+- **Contact** - the form emails the inbox linked to the Web3Forms access key; verify that it is `astrareckon@gmail.com`. Footer email links still use `mailto:`
 - **Social links** — footer points to platform home pages; swap in real profile URLs
 - **Nav** — "Solutions" and "Insights" point to the Technology and Case Studies sections until those pages exist
 - If an official SVG logo exists, swap it into `src/assets/brand/` for sharper scaling

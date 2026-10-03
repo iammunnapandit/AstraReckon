@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Arrow, IconMail } from '../components/Icons'
 
 const EMAIL = 'astrareckon@gmail.com'
+const WEB3FORMS_ACCESS_KEY = '0b6b49b2-f70d-4e6a-b94b-b8b8e424c0bd'
 
 export default function FinalCta() {
   const [status, setStatus] = useState({ type: 'idle', message: '' })
@@ -9,19 +10,25 @@ export default function FinalCta() {
   async function submitEnquiry(event) {
     event.preventDefault()
     const form = event.currentTarget
-    const formData = Object.fromEntries(new FormData(form).entries())
+    const formData = new FormData(form)
+    const service = formData.get('service')
+    formData.append('access_key', WEB3FORMS_ACCESS_KEY)
+    formData.append('subject', `New AstraReckon website enquiry: ${service}`)
+    formData.append('from_name', 'AstraReckon Website')
     setStatus({ type: 'sending', message: '' })
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: formData,
       })
       const result = await response.json().catch(() => ({}))
 
-      if (!response.ok) {
-        setStatus({ type: 'error', message: result.error || 'Your enquiry could not be sent. Please try again.' })
+      if (!response.ok || !result.success) {
+        setStatus({
+          type: 'error',
+          message: result.message || result.body?.message || 'Your enquiry could not be sent. Please try again.',
+        })
         return
       }
 
@@ -53,10 +60,7 @@ export default function FinalCta() {
 
         <form className="contact-form" onSubmit={submitEnquiry} data-reveal style={{ '--d': '.1s' }}>
           <div className="contact-form__trap" aria-hidden="true">
-            <label>
-              Leave this field empty
-              <input name="website" tabIndex="-1" autoComplete="off" />
-            </label>
+            <input name="botcheck" type="checkbox" tabIndex="-1" style={{ display: 'none' }} />
           </div>
           <div className="contact-form__grid">
             <label className="contact-field">

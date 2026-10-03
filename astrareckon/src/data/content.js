@@ -110,6 +110,7 @@ export const CASE_STUDIES = [
   {
     placeholder: true,
     title: 'Integrated CRM & Lead Management',
+    url: 'https://integrated-crm-lead-management.b12sites.com/',
     industry: 'Sales operations',
     challenge: 'Customer and lead information spread across multiple channels.',
     solution: 'A centralized CRM concept with automated follow-ups, dashboards and communication integration for a more structured sales process.',

@@ -61,6 +61,16 @@ export default function CaseStudies() {
                       <li key={capability}>{capability}</li>
                     ))}
                   </ul>
+                  {item.url && (
+                    <a
+                      className="solution-card__link"
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      View CRM concept <Arrow />
+                    </a>
+                  )}
                   <a className="solution-card__link" href="#contact">
                     Discuss a similar need <Arrow />
                   </a>
