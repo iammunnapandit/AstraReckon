@@ -1,42 +1,47 @@
-/*  */import './App.css'
+import { useEffect } from 'react'
+import './App.css'
+import ContactProvider from './components/ContactDialog'
 import Header from './components/Header'
 import useReveal from './hooks/useReveal'
-import Hero from './sections/Hero'
-import About from './sections/About'
-import Services from './sections/Services'
-import Why from './sections/Why'
-import Process from './sections/Process'
-import Industries from './sections/Industries'
-import CaseStudies from './sections/CaseStudies'
-import FinalCta from './sections/FinalCta'
-// Temporarily hidden until they are redesigned — uncomment to restore.
-// import Expertise from './sections/Expertise'
-// import Testimonials from './sections/Testimonials'
-// import Stats from './sections/Stats'
-// import Faq from './sections/Faq'
+import HomePage from './pages/HomePage'
+import AboutPage from './pages/AboutPage'
+import ServicesPage from './pages/ServicesPage'
+import ProcessPage from './pages/ProcessPage'
+import SolutionsPage from './pages/SolutionsPage'
 import Footer from './sections/Footer'
 
-export default function App() {
+// data-page value (see the HTML entries) → page
+const PAGES = {
+  home: HomePage,
+  about: AboutPage,
+  services: ServicesPage,
+  process: ProcessPage,
+  solutions: SolutionsPage,
+}
+
+// The page renders after the browser has tried to jump to the URL's #anchor, so jump once it exists
+function useHashTarget() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (!id || id === 'contact') return
+    const raf = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }))
+    return () => cancelAnimationFrame(raf)
+  }, [])
+}
+
+export default function App({ page }) {
   useReveal()
+  useHashTarget()
+  const Page = PAGES[page] ?? HomePage
+
   return (
-    <>
+    <ContactProvider>
       <a className="skip-link" href="#main">Skip to content</a>
-      <Header />
+      <Header page={page} />
       <main id="main">
-        <Hero />
-        <About />
-        <Services />
-        <Why />
-        {/* <Expertise /> */}
-        <Process />
-        <Industries />
-        <CaseStudies />
-        {/* <Testimonials /> */}
-        {/* <Stats /> */}
-        {/* <Faq /> */}
-        <FinalCta />
+        <Page />
       </main>
       <Footer />
-    </>
+    </ContactProvider>
   )
 }

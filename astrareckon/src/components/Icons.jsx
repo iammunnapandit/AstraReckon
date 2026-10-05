@@ -25,6 +25,14 @@ export function ArrowUpRight({ className = 'icon' }) {
   )
 }
 
+export function IconChevronDown({ className = 'icon' }) {
+  return (
+    <svg className={className} {...base}>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  )
+}
+
 export function IconMenu({ className = 'icon' }) {
   return (
     <svg className={className} {...base}>

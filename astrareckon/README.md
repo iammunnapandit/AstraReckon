@@ -1,6 +1,8 @@
-# AstraReckon — Homepage
+# AstraReckon — Website
 
-React 19 + Vite. Single-page homepage for AstraReckon.
+React 19 + Vite. Five static pages: Home (`/`), About (`/about/`), Services (`/services/`),
+How We Work (`/how-we-work/`) and Solutions (`/solutions/`). Each page is its own HTML file, so it
+works on any static host without rewrite rules.
 
 ```bash
 npm install
@@ -10,9 +12,13 @@ npm run build    # production build → dist/
 
 ## Structure
 
-- `src/data/content.js` — **all homepage copy** (services, tech stack, process, industries,
-  case studies, testimonials, stats, FAQ). Edit here.
-- `src/sections/` — one component per section, in page order (Hero → Footer)
+- `index.html`, `about/index.html`, `services/index.html`, `how-we-work/index.html`,
+  `solutions/index.html` — one entry per page (title, description, `data-page`); listed in `vite.config.js`
+- `src/pages/` — which sections each page shows; `src/App.jsx` picks the page from `data-page`
+- `src/data/content.js` — **all site copy**, word for word from
+  `AstraReckon_Website_Final_Client_Requirements_for_Developer.docx` (section numbers in the comments). Edit here.
+- `src/sections/` — one component per section (Hero → Footer); `ServicesDetail` is the Services page body
+- `src/components/ContactDialog.jsx` — the enquiry popup; any `ContactButton` (or a `#contact` link) opens it
 - `src/components/` — header, logo, photo, icons (Lucide-style line icons)
 - `src/assets/brand/` — official logo: original artwork plus transparent PNGs cut from it
   (navy-on-white artwork, so the header, mobile menu and footer are light surfaces)
@@ -22,10 +28,12 @@ npm run build    # production build → dist/
 
 ## Contact form (Web3Forms)
 
-The contact form submits directly from the browser to Web3Forms. It keeps the existing
-name, company, email, phone / WhatsApp, service, and message fields. The Web3Forms access
-key is client-side by design; create or configure that key for the inbox that should receive
-submissions (`astrareckon@gmail.com`). No Resend or Vercel email environment variables are needed.
+The enquiry form opens in a popup from every "Talk to Our Experts" / "Discuss Your Project" button
+and submits directly from the browser to Web3Forms: name, company, business email, phone / WhatsApp,
+requirement category, message, plus `enquiry_from` (the page, and the service when the visitor came
+from one). The address shown on the site is `contact@astrareckon.com`. The Web3Forms access key is
+client-side by design; Web3Forms emails submissions to the inbox registered for that key, so register
+or update the key for `contact@astrareckon.com`. No Resend or Vercel email environment variables are needed.
 
 The submit handler sends the form fields as `FormData`, adds the Web3Forms access key,
 subject, and sender name, and reports success or failure in the form. Web3Forms also receives
@@ -67,7 +75,7 @@ Placeholders are clearly tagged on the page ("Placeholder — replace …").
 - **Testimonials** — real, approved quotes and client logos (`TESTIMONIALS`)
 - **Stats** — replace `XX+` with verified figures (`STATS`)
 - **Tech stack** — keep only technologies AstraReckon actually delivers with (`EXPERTISE`)
-- **Contact** - the form emails the inbox linked to the Web3Forms access key; verify that it is `astrareckon@gmail.com`. Footer email links still use `mailto:`
-- **Social links** — footer points to platform home pages; swap in real profile URLs
-- **Nav** — "Solutions" and "Insights" point to the Technology and Case Studies sections until those pages exist
+- **Contact** - the form emails the inbox linked to the Web3Forms access key; make sure it is `contact@astrareckon.com`
+- **Social links** — none are shown; add official profiles to `SOCIAL` in `src/sections/Footer.jsx`
+- **Legal** — Privacy Policy and Terms & Conditions links point to the top of the page until those pages exist
 - If an official SVG logo exists, swap it into `src/assets/brand/` for sharper scaling

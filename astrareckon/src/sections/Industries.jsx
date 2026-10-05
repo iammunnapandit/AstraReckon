@@ -1,12 +1,13 @@
 import { useState } from 'react'
+import ContactButton from '../components/ContactButton'
 import { Arrow } from '../components/Icons'
 import Photo from '../components/Photo'
-import { INDUSTRIES } from '../data/content'
+import { INDUSTRIES, INDUSTRIES_NOTE } from '../data/content'
 
 const pad = (n) => String(n).padStart(2, '0')
 
-// Expanding photo panels: hovering, focusing or tapping a panel opens it to show the description.
-// Below 900px every panel is shown open as a stacked card.
+// Expanding photo panels: hovering, focusing or tapping a panel opens it; closed panels show
+// their name running up the side. Below 900px every panel is shown open as a card.
 export default function Industries() {
   const [active, setActive] = useState(0)
 
@@ -21,12 +22,12 @@ export default function Industries() {
             </h2>
           </div>
           <p className="lead sec-head__aside" data-reveal style={{ '--d': '.1s' }}>
-            Solutions can be adapted to startups, SMEs, professional services, retail, trading and distribution, manufacturing, real estate, education and other growing businesses.
+            {INDUSTRIES_NOTE}
           </p>
         </div>
 
         <ul className="ind-panels" data-reveal>
-          {INDUSTRIES.map(([name, text, img, alt], i) => {
+          {INDUSTRIES.map(([name, img, alt], i) => {
             const open = active === i
             return (
               <li key={name} className={`ind-panel ${open ? 'is-active' : ''}`} onMouseEnter={() => setActive(i)}>
@@ -35,7 +36,7 @@ export default function Industries() {
                   alt={alt}
                   reveal={false}
                   className="ind-panel__photo"
-                  sizes="(max-width: 900px) 100vw, 45vw"
+                  sizes="(max-width: 900px) 100vw, 40vw"
                 />
                 <span className="ind-panel__num">{pad(i + 1)}</span>
                 <div className="ind-panel__body">
@@ -46,15 +47,14 @@ export default function Industries() {
                       onClick={() => setActive(i)}
                       onFocus={() => setActive(i)}
                     >
-                      {name}
+                      <span className="ind-panel__label">{name}</span>
                     </button>
                   </h3>
                   <div className="ind-panel__more">
-                    <p>{text}</p>
                     {/* hidden (and so skipped by Tab) while the panel is closed */}
-                    <a className="ind-panel__link" href="#contact">
-                      Discuss your project <Arrow />
-                    </a>
+                    <ContactButton className="ind-panel__link" service={name}>
+                      Discuss Your Project <Arrow />
+                    </ContactButton>
                   </div>
                 </div>
               </li>

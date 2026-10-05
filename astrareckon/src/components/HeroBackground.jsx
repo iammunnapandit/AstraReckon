@@ -1,73 +1,99 @@
 import { useEffect, useRef } from 'react'
+import { landDots, toSphere } from '../data/globeLand'
 
-// Code-drawn hero backdrop (canvas) over brand-tinted glows (CSS in .hero-bg):
-// a dotted globe turning slowly, gold data pulses travelling along arcs between points,
-// and a satellite on a tilted orbit. It sits right of the copy on wide screens and rises,
-// faded, from the bottom corner on smaller ones. Reduced-motion visitors get one still frame.
+// Code-drawn hero globe (canvas) over brand-tinted glows (CSS in .hero-bg): a sunlit Earth drawn
+// as a dot-matrix map that turns slowly, gold data pulses flying between business hubs, and a
+// satellite on a tilted orbit. It is centred on the hero's visual box (the `visualRef` element:
+// beside the copy on wide screens, under it on smaller ones), where a mouse can drag it to spin.
+// If that box is hidden it falls back to a faded backdrop in the bottom corner.
+// Reduced-motion visitors get one still frame.
 
-const BLUE = '13, 95, 168' // logo mark blue
-const GOLD = '220, 159, 44' // "Reckon" gold
-const GOLD_LIGHT = '240, 193, 90'
 const TAU = Math.PI * 2
+const DEG = Math.PI / 180
 
-const TURN_SECONDS = 70 // one full turn of the globe
-const TILT = 0.38 // radians the north pole leans towards the viewer
-const ARC_COUNT = 7 // data arcs alive at once
-const ARC_HOLD = 1.4 // seconds an arc stays after its pulse lands
+// "r, g, b" — the logo's gold, its mark blue, and a sky blue for light on the planet
+const GOLD = '220, 159, 44'
+const GOLD_LIGHT = '240, 193, 90'
+const BLUE = '13, 95, 168'
+const SKY = '150, 205, 255'
+
+const TURN_SECONDS = 90 // one full turn of the globe
+const START_LON = 50 // longitude facing the viewer on load: Europe, Africa, the Middle East, India
+const TILT = 0.36 // radians the north pole leans towards the viewer
+const ROLL = -0.2 // radians the axis leans sideways, like Earth's
+const LIGHT = normalize([-0.55, 0.55, 0.63]) // sun direction in view space: upper left, in front
+
+const ARC_COUNT = 6 // data arcs alive at once
+const ARC_HOLD = 1.2 // seconds an arc stays after its pulse lands
 const ARC_FADE = 0.9
-const ORBIT_SECONDS = 18 // one lap of the satellite
-const ORBIT_RADIUS = 1.24 // in globe radii
-const ORBIT_TILT = 0.3 // radians: ring seen almost edge-on
+const ORBIT_SECONDS = 16 // one lap of the satellite
+const ORBIT_RADIUS = 1.3 // in globe radii
+const ORBIT_TILT = 0.26 // radians: ring seen almost edge-on
 const ORBIT_ROLL = -0.42 // radians: ring runs diagonally
 const GRID_STEPS = 72 // segments per latitude / longitude line
 
-// Dot size / opacity by depth bucket: 0 = far side, 1..5 = near side (5 faces the viewer)
-const DOT_R = [0.6, 0.75, 0.9, 1.05, 1.25, 1.45]
-const DOT_A = [0.07, 0.28, 0.42, 0.56, 0.72, 0.9]
+// Land dots are bucketed by how brightly they're lit, so each bucket is a single fill
+const BUCKETS = 7
+const BUCKET_FILL = Array.from({ length: BUCKETS }, (_, k) => {
+  const t = k / (BUCKETS - 1)
+  const mix = (a, b) => Math.round(a + (b - a) * t)
+  return `rgba(${mix(120, 246)}, ${mix(178, 251)}, ${mix(238, 255)}, ${(0.22 + 0.74 * t).toFixed(2)})`
+})
 
-// Latitude / longitude lines as parametric circles on the unit sphere, u in [0, 1]
+// Latitude / longitude lines as parametric circles on the unit sphere
 const MERIDIANS = Array.from({ length: 6 }, (_, i) => (i / 6) * Math.PI) // 6 great circles = 12 meridians
-const PARALLELS = [-60, -30, 0, 30, 60].map((d) => (d * Math.PI) / 180)
+const PARALLELS = [-60, -30, 0, 30, 60].map((d) => d * DEG)
+
+// Business hubs the data arcs fly between
+const HUBS = [
+  [28.61, 77.21], // New Delhi
+  [19.08, 72.88], // Mumbai
+  [12.97, 77.59], // Bengaluru
+  [25.2, 55.27], // Dubai
+  [24.71, 46.68], // Riyadh
+  [51.51, -0.13], // London
+  [50.11, 8.68], // Frankfurt
+  [40.71, -74.01], // New York
+  [43.65, -79.38], // Toronto
+  [37.77, -122.42], // San Francisco
+  [1.35, 103.82], // Singapore
+  [35.68, 139.69], // Tokyo
+  [-33.87, 151.21], // Sydney
+  [-26.2, 28.05], // Johannesburg
+  [-1.29, 36.82], // Nairobi
+  [-23.55, -46.63], // São Paulo
+].map(([lat, lon]) => toSphere(lat, lon))
+
+const LAND = landDots()
+
+function normalize(v) {
+  const l = Math.hypot(v[0], v[1], v[2])
+  return [v[0] / l, v[1] / l, v[2] / l]
+}
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
+const pick = (list) => list[Math.floor(Math.random() * list.length)]
 
-// Evenly spaced points on a unit sphere (Fibonacci lattice)
-function spherePoints(n) {
-  const pts = new Float32Array(n * 3)
-  const golden = Math.PI * (3 - Math.sqrt(5))
-  for (let i = 0; i < n; i++) {
-    const y = 1 - (2 * i + 1) / n
-    const r = Math.sqrt(1 - y * y)
-    pts[i * 3] = Math.cos(golden * i) * r
-    pts[i * 3 + 1] = y
-    pts[i * 3 + 2] = Math.sin(golden * i) * r
-  }
-  return pts
-}
-
-function randomOnSphere() {
-  const y = -0.7 + Math.random() * 1.5 // keep arcs away from the poles
-  const r = Math.sqrt(1 - y * y)
-  const a = Math.random() * TAU
-  return [Math.cos(a) * r, y, Math.sin(a) * r]
-}
-
-function makeArc(now) {
+// A pulse between two hubs; `depthOf` gives a point's current depth (> 0 faces the viewer)
+// so new arcs start on the visible side.
+function makeArc(now, depthOf) {
   let a
   let b
   let omega
-  do {
-    a = randomOnSphere()
-    b = randomOnSphere()
+  for (let tries = 0; ; tries++) {
+    a = pick(HUBS)
+    b = pick(HUBS)
     omega = Math.acos(clamp(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1))
-  } while (omega < 0.6 || omega > 2.2)
+    if (omega < 0.3 || omega > 1.9) continue
+    if (tries > 40 || (depthOf(a) > 0.2 && depthOf(b) > -0.1)) break
+  }
   return {
     a,
     b,
     omega,
-    lift: 0.1 + omega * 0.1, // longer arcs fly higher
-    born: now + Math.random() * 1.5,
-    travel: 1.8 + omega * 1.1, // seconds for the pulse to cross
+    lift: 0.06 + omega * 0.16, // longer arcs fly higher
+    born: now + Math.random() * 1.2,
+    travel: 1.5 + omega * 1.1, // seconds for the pulse to cross
   }
 }
 
@@ -84,13 +110,14 @@ function arcPoint(arc, t, out) {
   return out
 }
 
-export default function HeroBackground() {
+export default function HeroBackground({ visualRef }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')
-    const host = canvas.closest('section') ?? canvas.parentElement // pointer is tracked over the whole hero
+    const host = canvas.closest('section') ?? canvas.parentElement // pointer parallax over the whole hero
+    const visual = visualRef?.current // drag target on wide screens
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     let w = 0
@@ -99,10 +126,13 @@ export default function HeroBackground() {
     let cy = 0
     let R = 0
     let alpha = 1
-    let dotScale = 1
-    let pts = new Float32Array(0)
+    let dotR = 1
+    let wide = false
     let arcs = []
-    let spin = -0.7 // rotation about the vertical axis
+    let spin = -START_LON * DEG // rotation about the polar axis; longitude -spin faces the viewer
+    let vel = TAU / TURN_SECONDS // radians per second; dragging overrides it, then it eases back
+    let dragTilt = 0
+    let drag = null
     let raf = 0
     let visible = true
     let last = performance.now()
@@ -119,22 +149,26 @@ export default function HeroBackground() {
     let sn = 0
     let cp = 1
     let sp = 0
+    const cr = Math.cos(ROLL)
+    const sr = Math.sin(ROLL)
     const setRotation = () => {
       cs = Math.cos(spin + view.yaw)
       sn = Math.sin(spin + view.yaw)
-      cp = Math.cos(TILT + view.tilt)
-      sp = Math.sin(TILT + view.tilt)
+      cp = Math.cos(TILT + view.tilt + dragTilt)
+      sp = Math.sin(TILT + view.tilt + dragTilt)
     }
 
     // Globe model space → view space (in globe radii), z pointing at the viewer
     const toView = (x, y, z, out) => {
       const x1 = x * cs + z * sn
       const z1 = -x * sn + z * cs
-      out[0] = x1
-      out[1] = y * cp - z1 * sp
+      const y2 = y * cp - z1 * sp
+      out[0] = x1 * cr - y2 * sr
+      out[1] = x1 * sr + y2 * cr
       out[2] = y * sp + z1 * cp
       return out
     }
+    const depthOf = (p) => toView(p[0], p[1], p[2], m)[2]
 
     const arcView = (arc, t, out) => {
       arcPoint(arc, t, m)
@@ -142,17 +176,17 @@ export default function HeroBackground() {
     }
 
     // The orbit ring doesn't turn with the globe; it only follows the pointer parallax
-    const rollC = Math.cos(ORBIT_ROLL)
-    const rollS = Math.sin(ORBIT_ROLL)
-    const tiltC = Math.cos(ORBIT_TILT)
-    const tiltS = Math.sin(ORBIT_TILT)
+    const oRollC = Math.cos(ORBIT_ROLL)
+    const oRollS = Math.sin(ORBIT_ROLL)
+    const oTiltC = Math.cos(ORBIT_TILT)
+    const oTiltS = Math.sin(ORBIT_TILT)
     const orbitView = (s, out) => {
       const x0 = Math.cos(s) * ORBIT_RADIUS
       const z0 = Math.sin(s) * ORBIT_RADIUS
-      const y1 = -z0 * tiltS
-      const z1 = z0 * tiltC
-      const x2 = x0 * rollC - y1 * rollS
-      const y2 = x0 * rollS + y1 * rollC
+      const y1 = -z0 * oTiltS
+      const z1 = z0 * oTiltC
+      const x2 = x0 * oRollC - y1 * oRollS
+      const y2 = x0 * oRollS + y1 * oRollC
       const yc = Math.cos(view.yaw)
       const ys = Math.sin(view.yaw)
       const x3 = x2 * yc + z1 * ys
@@ -167,6 +201,8 @@ export default function HeroBackground() {
 
     // behind the globe and inside its silhouette
     const hidden = (v) => v[2] < 0 && v[0] * v[0] + v[1] * v[1] < 1
+    // in front of the planet's disc (drawn light there, blue against the page)
+    const overDisc = (v) => v[2] >= 0 && v[0] * v[0] + v[1] * v[1] < 1
     const px = (v) => cx + v[0] * R
     const py = (v) => cy - v[1] * R
 
@@ -179,30 +215,34 @@ export default function HeroBackground() {
       ctx.stroke()
     }
 
-    const glowDot = (x, y, a) => {
-      const g = ctx.createRadialGradient(x, y, 0, x, y, 11)
-      g.addColorStop(0, `rgba(${GOLD_LIGHT}, ${0.55 * a})`)
+    const disc = (r = R) => {
+      ctx.beginPath()
+      ctx.arc(cx, cy, r, 0, TAU)
+    }
+
+    const glowDot = (x, y, a, size = 1) => {
+      const r = 12 * size
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r)
+      g.addColorStop(0, `rgba(${GOLD_LIGHT}, ${0.7 * a})`)
       g.addColorStop(1, `rgba(${GOLD_LIGHT}, 0)`)
       ctx.fillStyle = g
       ctx.beginPath()
-      ctx.arc(x, y, 11, 0, TAU)
+      ctx.arc(x, y, r, 0, TAU)
       ctx.fill()
-      ctx.fillStyle = `rgba(${GOLD}, ${a})`
+      ctx.fillStyle = `rgba(255, 246, 222, ${a})`
       ctx.beginPath()
-      ctx.arc(x, y, 2.4, 0, TAU)
+      ctx.arc(x, y, 2.2 * size, 0, TAU)
       ctx.fill()
     }
 
-    // Faint latitude / longitude lines on the near side, turning with the globe.
-    // Segments go into two depth bands so the whole grid is just two strokes.
-    const traceCircle = (point, near, far) => {
+    // Faint latitude / longitude lines across the oceans, near side only
+    const traceCircle = (point, path) => {
       point(0, m)
       toView(m[0], m[1], m[2], prev)
       for (let k = 1; k <= GRID_STEPS; k++) {
         point(k / GRID_STEPS, m)
         toView(m[0], m[1], m[2], cur)
         if (prev[2] > 0 && cur[2] > 0) {
-          const path = prev[2] + cur[2] > 1 ? near : far
           path.moveTo(px(prev), py(prev))
           path.lineTo(px(cur), py(cur))
         }
@@ -213,8 +253,7 @@ export default function HeroBackground() {
     }
 
     const drawGraticule = () => {
-      const near = new Path2D()
-      const far = new Path2D()
+      const path = new Path2D()
       for (const lon of MERIDIANS) {
         const c = Math.cos(lon)
         const s = Math.sin(lon)
@@ -223,7 +262,7 @@ export default function HeroBackground() {
           out[0] = Math.cos(a) * c
           out[1] = Math.sin(a)
           out[2] = Math.cos(a) * s
-        }, near, far)
+        }, path)
       }
       for (const lat of PARALLELS) {
         const r = Math.cos(lat)
@@ -233,125 +272,168 @@ export default function HeroBackground() {
           out[0] = Math.cos(a) * r
           out[1] = y
           out[2] = Math.sin(a) * r
-        }, near, far)
+        }, path)
       }
       ctx.lineWidth = 1
-      ctx.strokeStyle = `rgba(${BLUE}, 0.07)`
-      ctx.stroke(far)
-      ctx.strokeStyle = `rgba(${BLUE}, 0.13)`
-      ctx.stroke(near)
+      ctx.strokeStyle = `rgba(${SKY}, 0.09)`
+      ctx.stroke(path)
+    }
+
+    // Continents as a dot matrix, lit by the sun and fading into the limb
+    const drawLand = () => {
+      const paths = Array.from({ length: BUCKETS }, () => new Path2D())
+      for (let i = 0; i < LAND.length; i += 3) {
+        toView(LAND[i], LAND[i + 1], LAND[i + 2], cur)
+        const z = cur[2]
+        if (z <= 0.02) continue
+        const lit = Math.max(0, cur[0] * LIGHT[0] + cur[1] * LIGHT[1] + z * LIGHT[2])
+        const b = (0.16 + 0.84 * lit) * Math.min(1, z * 3.2)
+        const k = Math.min(BUCKETS - 1, Math.floor(b * BUCKETS))
+        const r = dotR * (0.6 + 0.4 * z)
+        const x = px(cur)
+        const y = py(cur)
+        paths[k].moveTo(x + r, y)
+        paths[k].arc(x, y, r, 0, TAU)
+      }
+      paths.forEach((path, k) => {
+        ctx.fillStyle = BUCKET_FILL[k]
+        ctx.fill(path)
+      })
     }
 
     const drawGlobe = () => {
-      // atmosphere
-      let g = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.5)
-      g.addColorStop(0, `rgba(${BLUE}, 0.16)`)
-      g.addColorStop(1, `rgba(${BLUE}, 0)`)
+      // atmosphere: a soft blue halo on the page around the planet
+      let g = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.5)
+      g.addColorStop(0, 'rgba(48, 136, 228, 0.36)')
+      g.addColorStop(0.25, 'rgba(48, 136, 228, 0.14)')
+      g.addColorStop(1, 'rgba(48, 136, 228, 0)')
       ctx.fillStyle = g
-      ctx.fillRect(cx - R * 1.5, cy - R * 1.5, R * 3, R * 3)
-
-      // glassy body, lit from the top left
-      g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.45, R * 0.05, cx, cy, R)
-      g.addColorStop(0, 'rgba(255, 255, 255, 0.9)')
-      g.addColorStop(0.6, 'rgba(234, 243, 253, 0.6)')
-      g.addColorStop(1, 'rgba(196, 220, 246, 0.55)')
-      ctx.fillStyle = g
-      ctx.beginPath()
-      ctx.arc(cx, cy, R, 0, TAU)
+      disc(R * 1.5)
       ctx.fill()
-      ctx.strokeStyle = `rgba(${BLUE}, 0.2)`
-      ctx.lineWidth = 1
-      ctx.stroke()
+
+      // the planet, lit from the upper left
+      const lx = cx + LIGHT[0] * R * 0.62
+      const ly = cy - LIGHT[1] * R * 0.62
+      g = ctx.createRadialGradient(lx, ly, R * 0.04, cx, cy, R)
+      g.addColorStop(0, '#5aa6ec')
+      g.addColorStop(0.38, '#2370c4')
+      g.addColorStop(0.78, '#11458f')
+      g.addColorStop(1, '#0a2b60')
+      ctx.fillStyle = g
+      disc()
+      ctx.fill()
 
       drawGraticule()
+      drawLand()
 
-      // dots, bucketed by depth so each bucket is a single fill
-      const paths = DOT_R.map(() => new Path2D())
-      for (let i = 0; i < pts.length; i += 3) {
-        toView(pts[i], pts[i + 1], pts[i + 2], cur)
-        const b = cur[2] < 0 ? 0 : 1 + Math.min(4, Math.floor(cur[2] * 5))
-        const r = DOT_R[b] * dotScale
+      // atmosphere seen through the edge of the disc
+      g = ctx.createRadialGradient(cx, cy, R * 0.74, cx, cy, R)
+      g.addColorStop(0, `rgba(${SKY}, 0)`)
+      g.addColorStop(0.75, `rgba(${SKY}, 0.12)`)
+      g.addColorStop(1, `rgba(${SKY}, 0.5)`)
+      ctx.fillStyle = g
+      disc()
+      ctx.fill()
+
+      // night side
+      g = ctx.createLinearGradient(lx, ly, cx + (cx - lx) * 1.7, cy + (cy - ly) * 1.7)
+      g.addColorStop(0, 'rgba(4, 16, 42, 0)')
+      g.addColorStop(0.5, 'rgba(4, 16, 42, 0.06)')
+      g.addColorStop(1, 'rgba(4, 16, 42, 0.58)')
+      ctx.fillStyle = g
+      disc()
+      ctx.fill()
+
+      // sun glint
+      g = ctx.createRadialGradient(lx, ly, 0, lx, ly, R * 0.7)
+      g.addColorStop(0, 'rgba(255, 255, 255, 0.24)')
+      g.addColorStop(1, 'rgba(255, 255, 255, 0)')
+      ctx.fillStyle = g
+      disc()
+      ctx.fill()
+
+      // crisp rim, brightest where the light hits
+      g = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R)
+      g.addColorStop(0, 'rgba(255, 255, 255, 0.75)')
+      g.addColorStop(0.55, 'rgba(255, 255, 255, 0.12)')
+      g.addColorStop(1, 'rgba(255, 255, 255, 0)')
+      ctx.strokeStyle = g
+      ctx.lineWidth = 1.5
+      disc(R - 0.5)
+      ctx.stroke()
+    }
+
+    // Hubs facing the viewer: a small light with a gold ring, twinkling gently
+    const drawHubs = (now) => {
+      for (let i = 0; i < HUBS.length; i++) {
+        const p = HUBS[i]
+        toView(p[0], p[1], p[2], cur)
+        if (cur[2] <= 0.05) continue
+        const a = Math.min(1, cur[2] * 2.5) * (0.75 + 0.25 * Math.sin(now * 1.6 + i * 1.7))
         const x = px(cur)
         const y = py(cur)
-        paths[b].moveTo(x + r, y)
-        paths[b].arc(x, y, r, 0, TAU)
+        ctx.fillStyle = `rgba(255, 248, 230, ${0.95 * a})`
+        ctx.beginPath()
+        ctx.arc(x, y, 1.9, 0, TAU)
+        ctx.fill()
+        ctx.strokeStyle = `rgba(${GOLD_LIGHT}, ${0.75 * a})`
+        ctx.lineWidth = 1
+        ctx.beginPath()
+        ctx.arc(x, y, 4.2, 0, TAU)
+        ctx.stroke()
       }
-      paths.forEach((path, b) => {
-        ctx.fillStyle = `rgba(${BLUE}, ${DOT_A[b]})`
-        ctx.fill(path)
-      })
     }
 
     const drawArcs = (now, still) => {
       for (let i = 0; i < arcs.length; i++) {
         const arc = arcs[i]
-        const age = still ? arc.travel + 0.5 : now - arc.born
+        const age = still ? arc.travel * 0.7 : now - arc.born
         if (age < 0) continue
         if (age > arc.travel + ARC_HOLD + ARC_FADE) {
-          arcs[i] = makeArc(now)
+          arcs[i] = makeArc(now, depthOf)
           continue
         }
         const head = Math.min(1, age / arc.travel)
         const fade = age > arc.travel + ARC_HOLD ? 1 - (age - arc.travel - ARC_HOLD) / ARC_FADE : 1
-        const moving = !still && head < 1
 
-        // trace from the origin to the pulse; the last stretch glows gold
-        const steps = Math.max(2, Math.ceil(36 * head))
+        // trace from the origin to the pulse: a faint gold path with a bright comet tail
+        const steps = Math.max(2, Math.ceil(40 * head))
         arcView(arc, 0, prev)
         for (let k = 1; k <= steps; k++) {
           const t = (k / steps) * head
           arcView(arc, t, cur)
           if (!hidden(prev) && !hidden(cur)) {
-            const depth = clamp(0.35 + (prev[2] + cur[2]) * 0.4, 0.15, 1)
-            const tail = moving ? Math.max(0, 1 - (head - t) / 0.18) : 0
-            if (tail > 0) segment(prev, cur, `rgba(${GOLD}, ${fade * depth * (0.25 + 0.75 * tail)})`, 1.6)
-            else segment(prev, cur, `rgba(${BLUE}, ${fade * depth * 0.5})`, 1.1)
+            const depth = clamp(0.45 + (prev[2] + cur[2]) * 0.35, 0.2, 1)
+            const tail = head < 1 ? Math.max(0, 1 - (head - t) / 0.22) : 0
+            const a = fade * depth * (0.32 + 0.68 * tail)
+            segment(prev, cur, `rgba(${tail > 0 ? GOLD_LIGHT : GOLD}, ${a})`, 1.1 + tail * 0.9)
           }
           prev[0] = cur[0]
           prev[1] = cur[1]
           prev[2] = cur[2]
         }
 
-        if (moving) {
+        if (head < 1) {
           arcView(arc, head, cur)
-          if (!hidden(cur)) glowDot(px(cur), py(cur), clamp(0.45 + cur[2] * 0.6, 0.3, 1) * fade)
-        }
-
-        // origin marker
-        toView(arc.a[0], arc.a[1], arc.a[2], cur)
-        if (cur[2] > 0) {
-          ctx.strokeStyle = `rgba(${GOLD}, ${0.7 * fade * clamp(0.35 + cur[2], 0, 1)})`
-          ctx.lineWidth = 1.2
-          ctx.beginPath()
-          ctx.arc(px(cur), py(cur), 2.6, 0, TAU)
-          ctx.stroke()
-        }
-
-        // landing: marker plus a ripple
-        if (head === 1) {
+          if (!hidden(cur)) glowDot(px(cur), py(cur), clamp(0.5 + cur[2] * 0.5, 0.35, 1) * fade)
+        } else if (!still) {
+          // landing ripple
           toView(arc.b[0], arc.b[1], arc.b[2], cur)
           if (cur[2] > 0) {
-            const a = fade * clamp(0.35 + cur[2], 0, 1)
-            ctx.fillStyle = `rgba(${GOLD}, ${0.85 * a})`
+            const r = Math.min(1, (age - arc.travel) / 1.2)
+            ctx.strokeStyle = `rgba(${GOLD_LIGHT}, ${(1 - r) * 0.85 * fade * clamp(cur[2] * 2, 0, 1)})`
+            ctx.lineWidth = 1.4
             ctx.beginPath()
-            ctx.arc(px(cur), py(cur), 2.2, 0, TAU)
-            ctx.fill()
-            if (!still) {
-              const r = Math.min(1, (age - arc.travel) / 1.1)
-              ctx.strokeStyle = `rgba(${GOLD}, ${(1 - r) * 0.7 * a})`
-              ctx.lineWidth = 1.2
-              ctx.beginPath()
-              ctx.arc(px(cur), py(cur), 3 + r * 14, 0, TAU)
-              ctx.stroke()
-            }
+            ctx.arc(px(cur), py(cur), 4 + r * 16, 0, TAU)
+            ctx.stroke()
           }
         }
       }
     }
 
     const drawOrbit = (now, still) => {
-      const sat = still ? 2.2 : ((now / ORBIT_SECONDS) * TAU) % TAU
-      const steps = 120
+      const sat = still ? 2.4 : ((now / ORBIT_SECONDS) * TAU) % TAU
+      const steps = 140
       orbitView(0, prev)
       for (let k = 1; k <= steps; k++) {
         const s = (k / steps) * TAU
@@ -359,17 +441,18 @@ export default function HeroBackground() {
         if (!hidden(prev) && !hidden(cur)) {
           let behind = (sat - s) % TAU
           if (behind < 0) behind += TAU
-          const trail = Math.max(0, 1 - behind / 1.4) // gold trail behind the satellite
-          const depth = clamp(0.4 + (prev[2] + cur[2]) * 0.3, 0.2, 1)
-          if (trail > 0) segment(prev, cur, `rgba(${GOLD}, ${depth * (0.15 + 0.7 * trail)})`, 1.4)
-          else segment(prev, cur, `rgba(${BLUE}, ${depth * 0.22})`, 1)
+          const trail = Math.max(0, 1 - behind / 1.5) // gold trail behind the satellite
+          const depth = clamp(0.45 + (prev[2] + cur[2]) * 0.3, 0.25, 1)
+          if (trail > 0) segment(prev, cur, `rgba(${GOLD_LIGHT}, ${depth * (0.15 + 0.75 * trail)})`, 1.5)
+          else if (overDisc(cur)) segment(prev, cur, `rgba(${SKY}, ${depth * 0.32})`, 1)
+          else segment(prev, cur, `rgba(${BLUE}, ${depth * 0.26})`, 1)
         }
         prev[0] = cur[0]
         prev[1] = cur[1]
         prev[2] = cur[2]
       }
       orbitView(sat, cur)
-      if (!hidden(cur)) glowDot(px(cur), py(cur), clamp(0.55 + cur[2] * 0.4, 0.35, 1))
+      if (!hidden(cur)) glowDot(px(cur), py(cur), clamp(0.6 + cur[2] * 0.4, 0.4, 1), 1.15)
     }
 
     const draw = (now, still) => {
@@ -378,27 +461,29 @@ export default function HeroBackground() {
       ctx.lineCap = 'round'
       setRotation()
       drawGlobe()
+      drawHubs(now)
       drawArcs(now, still)
       drawOrbit(now, still)
       ctx.globalAlpha = 1
     }
 
-    // Wide screens: globe right of the copy. Narrow: faded, rising from the bottom corner.
+    // Centred on the visual box; without one, a faded backdrop rising from the bottom corner
     const layout = () => {
-      if (w >= 1100) {
-        R = Math.min(h * 0.37, w * 0.22)
-        cx = w * 0.765
-        cy = h * 0.5
+      const c = canvas.getBoundingClientRect()
+      const v = visual?.getBoundingClientRect()
+      wide = !!v && v.width > 0
+      if (wide) {
+        cx = v.left - c.left + v.width / 2
+        cy = v.top - c.top + v.height / 2
+        R = Math.min(v.width, v.height) * 0.44
         alpha = 1
       } else {
-        R = Math.min(w * 0.6, 360)
-        cx = w * 0.8
-        cy = h - R * 0.3
-        alpha = w < 640 ? 0.3 : 0.42
+        R = Math.min(w * 0.6, 380)
+        cx = w * 0.86
+        cy = h - R * 0.18
+        alpha = w < 640 ? 0.16 : 0.22
       }
-      dotScale = clamp(R / 300, 0.8, 1.25)
-      const n = Math.round(clamp(R * R * 0.017, 600, 2000))
-      if (n * 3 !== pts.length) pts = spherePoints(n)
+      dotR = clamp(R * 0.0062, 0.75, 2)
     }
 
     const resize = () => {
@@ -411,9 +496,10 @@ export default function HeroBackground() {
       layout()
       if (!arcs.length) {
         const now = performance.now() / 1000
+        setRotation()
         arcs = Array.from({ length: ARC_COUNT }, (_, i) => {
-          const arc = makeArc(now)
-          arc.born = now + i * 0.75 // stagger so pulses don't fire together
+          const arc = makeArc(now, depthOf)
+          arc.born = now + i * 0.6 // stagger so pulses don't fire together
           return arc
         })
       }
@@ -423,7 +509,11 @@ export default function HeroBackground() {
     const step = (ms) => {
       const dt = Math.min((ms - last) / 1000, 0.05) // seconds, capped after tab switches
       last = ms
-      spin += dt * (TAU / TURN_SECONDS)
+      if (!drag) {
+        vel += (TAU / TURN_SECONDS - vel) * (1 - Math.exp(-dt * 1.4)) // a flung globe eases back to its pace
+        spin += vel * dt
+        dragTilt *= Math.exp(-dt * 2.5)
+      }
       const k = 1 - Math.exp(-dt * 3)
       view.yaw += (aim.yaw - view.yaw) * k
       view.tilt += (aim.tilt - view.tilt) * k
@@ -442,18 +532,49 @@ export default function HeroBackground() {
     }
 
     const onPointer = (e) => {
+      if (drag) return
       const r = host.getBoundingClientRect()
-      aim.yaw = ((e.clientX - r.left) / r.width - 0.5) * 0.4
-      aim.tilt = ((e.clientY - r.top) / r.height - 0.5) * 0.2
+      aim.yaw = ((e.clientX - r.left) / r.width - 0.5) * 0.24
+      aim.tilt = ((e.clientY - r.top) / r.height - 0.5) * 0.12
     }
     const onLeave = () => {
       aim.yaw = 0
       aim.tilt = 0
     }
+
+    // Drag to spin (mouse only: on touch screens a swipe here should scroll the page)
+    const onDown = (e) => {
+      if (!wide || e.pointerType !== 'mouse' || e.button !== 0) return
+      e.preventDefault()
+      drag = { x: e.clientX, y: e.clientY, t: performance.now() }
+      vel = 0
+      visual.setPointerCapture(e.pointerId)
+      visual.classList.add('is-dragging')
+    }
+    const onDrag = (e) => {
+      if (!drag) return
+      const now = performance.now()
+      const turn = (e.clientX - drag.x) / R
+      spin += turn
+      dragTilt = clamp(dragTilt + ((e.clientY - drag.y) / R) * 0.5, -0.45, 0.45)
+      vel = clamp(turn / Math.max(0.008, (now - drag.t) / 1000), -5, 5)
+      drag = { x: e.clientX, y: e.clientY, t: now }
+      if (reduce) draw(now / 1000, true)
+    }
+    const onUp = () => {
+      if (!drag) return
+      if (performance.now() - drag.t > 90) vel = 0 // held still before letting go: no fling
+      drag = null
+      visual.classList.remove('is-dragging')
+    }
     const onVisibility = () => (document.hidden ? stop() : start())
 
     const ro = new ResizeObserver(resize)
     ro.observe(canvas)
+    if (visual) {
+      ro.observe(visual)
+      ro.observe(visual.parentElement) // the visual moves when the copy beside it changes height
+    }
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting
       if (visible) start()
@@ -463,6 +584,10 @@ export default function HeroBackground() {
 
     host.addEventListener('pointermove', onPointer)
     host.addEventListener('pointerleave', onLeave)
+    visual?.addEventListener('pointerdown', onDown)
+    visual?.addEventListener('pointermove', onDrag)
+    visual?.addEventListener('pointerup', onUp)
+    visual?.addEventListener('pointercancel', onUp)
     document.addEventListener('visibilitychange', onVisibility)
 
     resize()
@@ -474,9 +599,13 @@ export default function HeroBackground() {
       io.disconnect()
       host.removeEventListener('pointermove', onPointer)
       host.removeEventListener('pointerleave', onLeave)
+      visual?.removeEventListener('pointerdown', onDown)
+      visual?.removeEventListener('pointermove', onDrag)
+      visual?.removeEventListener('pointerup', onUp)
+      visual?.removeEventListener('pointercancel', onUp)
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [])
+  }, [visualRef])
 
   return (
     <div className="hero-bg" aria-hidden="true">

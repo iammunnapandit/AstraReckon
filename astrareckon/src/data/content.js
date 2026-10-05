@@ -1,70 +1,249 @@
-// Homepage copy aligned with AstraReckon's approved business positioning.
+// Site copy, word for word from "AstraReckon_Website_Final_Client_Requirements_for_Developer.docx"
+// (section numbers below refer to that document). Edit the copy here.
 
-// Five primary solution areas, with ERP and business applications shown as a related offering.
+export const CONTACT_EMAIL = 'contact@astrareckon.com'
+
+// Main navigation (doc 18). `page` matches data-page on each HTML entry; Contact opens the enquiry popup.
+export const NAV = [
+  { label: 'Home', href: '/', page: 'home' },
+  { label: 'About', href: '/about/', page: 'about' },
+  { label: 'Solutions', href: '/solutions/', page: 'solutions' },
+  { label: 'Services', href: '/services/', page: 'services', sub: true },
+  { label: 'How We Work', href: '/how-we-work/', page: 'process' },
+  { label: 'Contact', contact: true },
+]
+
+// 2. Core business positioning
+export const POSITIONING =
+  'AstraReckon helps businesses simplify complex and manual processes through custom software, system integration, business automation, ERP and AI-powered solutions.'
+export const OPERATING_MESSAGE = [
+  'Understand the business process',
+  'Identify inefficiencies',
+  'Build/Integrate the right technology',
+  'Automate',
+  'Support & Improve',
+]
+export const FRAMEWORK = 'Build • Integrate • Automate'
+
+// 23. Final intended message
+export const INTENDED_MESSAGE =
+  'If your business has manual processes, disconnected systems, repetitive work, or software that does not fit your needs, AstraReckon can build, integrate and automate the technology to solve it.'
+
+// 3. Hero
+export const HERO_TEXT =
+  'AstraReckon helps businesses turn complex and manual processes into simple, connected digital solutions through custom software, system integration, business automation, ERP and AI-powered solutions.'
+export const HERO_SUPPORT = ['Understand the problem.', 'Design the solution.', 'Build for growth.']
+
+// 4. About AstraReckon
+export const ABOUT_TEXT = [
+  'AstraReckon is a technology solutions company focused on helping businesses simplify operations, automate repetitive processes, connect existing systems and build software around the way they actually work.',
+  'We work with businesses that rely on manual processes, spreadsheets, disconnected applications or software that no longer fits their requirements.',
+  'Our approach is simple: understand the business problem first, identify the right technology approach, build or integrate the solution, automate where possible and continue improving it as the business grows.',
+  'Our focus includes custom business software, ERP and business applications, system and API integration, workflow automation, web and mobile applications, AI solutions and WhatsApp automation.',
+]
+export const VALUES = [
+  ['Understand Before We Build', 'Understand the business process, users, challenges and objectives first.'],
+  ['Practical Technology', 'Recommend technology based on business needs rather than technology for its own sake.'],
+  ['Integration Over Isolation', 'Connect existing systems wherever possible instead of creating another disconnected application.'],
+  ['Built for Growth', 'Design solutions that can evolve as business requirements, users and operations grow.'],
+]
+
+// 6. Our Services: the five core areas. `slug` is the anchor on the Services page;
+// `category` pre-selects the enquiry form's requirement category where one matches.
+export const SERVICES_INTRO =
+  'We help businesses digitize, connect and automate their operations through practical technology solutions designed around their processes.'
 export const SERVICES = [
   {
+    slug: 'custom-business-software',
     title: 'Custom Business Software',
-    text: 'Purpose-built applications for the way your business works.',
-    summary:
-      'We design business software around your workflows, users and goals, including applications for CRM, HR, inventory, payroll, sales and reporting.',
-    tags: ['Custom applications', 'Business dashboards', 'Built around your process'],
+    summary: 'Software designed around the way your business actually works.',
+    capabilities: [
+      'Custom business applications',
+      'ERP',
+      'CRM',
+      'HR / HRMS',
+      'Inventory Management',
+      'Payroll Management',
+      'Sales & Order Management',
+      'Business dashboards',
+      'Internal business applications',
+    ],
+    category: 'Custom Software',
     photo: 'svc-software',
     alt: 'Software engineer working across multiple monitors of application code',
   },
   {
+    slug: 'system-integration',
     title: 'System Integration',
-    text: 'Connect applications, systems and business data.',
-    summary:
-      'Connect existing ERP, CRM and third-party applications through APIs, data synchronization and coordinated workflows.',
-    tags: ['API integration', 'ERP / CRM connections', 'Data synchronization'],
+    summary: 'Connect your applications, systems and data so your business works as one connected ecosystem.',
+    capabilities: [
+      'API integration',
+      'ERP/CRM integration',
+      'Third-party integrations',
+      'Application integration',
+      'Data synchronization',
+      'Payment/service integrations',
+      'Connected business workflows',
+    ],
+    category: 'System Integration',
     photo: 'svc-consulting',
     alt: 'Technology team mapping connected business systems on a whiteboard',
   },
   {
+    slug: 'business-automation',
     title: 'Business Automation',
-    text: 'Reduce repetitive work with practical workflow automation.',
-    summary:
-      'We map manual processes and automate suitable tasks through approvals, notifications, data entry and connected workflows.',
-    tags: ['Workflow automation', 'Approvals & notifications', 'WhatsApp workflows'],
+    summary: 'Reduce repetitive manual work through intelligent workflows and process automation.',
+    capabilities: [
+      'Workflow automation',
+      'Approval workflows',
+      'Notification automation',
+      'Data-entry automation',
+      'Business process automation',
+      'Email automation',
+      'Document/process workflows',
+      'WhatsApp workflows',
+    ],
+    category: 'Business Automation',
     photo: 'svc-automation',
     alt: 'Engineer programming an automated production system',
   },
   {
+    slug: 'web-mobile-applications',
     title: 'Web & Mobile Applications',
-    text: 'Build digital applications for customers and teams.',
-    summary:
-      'Create business websites, web applications, customer and employee portals, mobile apps and e-commerce platforms.',
-    tags: ['Business websites', 'Web applications', 'Mobile applications'],
+    summary: 'Build modern digital applications for customers, employees and business operations.',
+    capabilities: [
+      'Business websites',
+      'Web applications',
+      'Customer portals',
+      'Employee portals',
+      'Mobile applications',
+      'Android/iOS applications',
+      'E-commerce applications',
+      'Custom digital platforms',
+    ],
+    category: '',
     photo: 'svc-web-mobile',
     alt: 'Mobile app in hand with the matching desktop web application behind it',
   },
   {
+    slug: 'ai-whatsapp-automation',
     title: 'AI & WhatsApp Automation',
-    text: 'Apply conversational AI to useful business workflows.',
-    summary:
-      'Explore AI assistants, customer support, lead capture and WhatsApp workflows based on your business requirements.',
-    tags: ['AI assistants', 'Customer support', 'WhatsApp automation'],
+    summary: 'Use AI and conversational automation to improve customer engagement and business workflows.',
+    capabilities: [
+      'AI chatbots',
+      'Customer-support assistants',
+      'Lead-generation bots',
+      'AI business assistants',
+      'AI-powered workflows',
+      'WhatsApp automation',
+      'WhatsApp lead capture',
+      'Conversational business workflows',
+    ],
+    category: '',
     photo: 'svc-seo',
     alt: 'Business dashboard displaying operational metrics and reporting data',
   },
+]
+
+// 8. Why Choose AstraReckon
+export const DIFFERENTIATORS = [
+  ['Business-First Thinking', 'We understand the process, challenge and objective before recommending technology.'],
+  ['Solutions Built Around You', 'We design solutions around actual business requirements rather than forcing a business into a predefined system.'],
+  ['Integration Over Isolation', 'We connect systems, applications, data and workflows so the technology ecosystem works together.'],
+  ['Practical Technology', 'We focus on useful, maintainable technology that addresses a real business need.'],
+  ['Scalable Solutions', 'Solutions are designed to evolve as users, operations and requirements grow.'],
+  ['Long-Term Partnership', 'Support, enhancements, optimization and future technology needs can continue after launch.'],
+]
+
+// 10. Our Process
+export const PROCESS = [
+  ['Discover', 'Understand the business, current processes, users, systems, challenges and objectives.'],
+  ['Analyse', 'Identify opportunities for digitization, automation, integration and improvement.'],
+  ['Plan', 'Define scope, priorities, architecture, technology, integrations, roadmap and delivery approach.'],
+  ['Design', 'Design intuitive user experiences and practical business workflows.'],
+  ['Build', 'Develop, integrate and configure the solution iteratively.'],
+  ['Test', 'Validate functionality, integrations, performance, usability and reliability.'],
+  ['Launch', 'Deploy the solution and support the transition to production.'],
+  ['Improve', 'Provide ongoing support, enhancements, optimization and future improvements.'],
+]
+
+// 11. Industries / Business Domains: [name, photo, alt]
+// The hyphen in E‑commerce is non-breaking (U+2011), so a narrow panel never splits the word
+export const INDUSTRIES = [
+  ['Startups & SMEs', 'ind-startups', 'Growing business team planning a digital product'],
+  ['Professional Services', 'about', 'Consulting team planning a client project around a whiteboard'],
+  ['Retail & E‑commerce', 'ind-ecommerce', 'Customer completing an online purchase with a card and laptop'],
+  ['Trading & Distribution', 'case-erp', 'Laptop showing sales and inventory dashboards'],
+  ['Manufacturing', 'work-manufacturing', 'Robotic arms assembling car bodies on a factory production line'],
+  ['Real Estate', 'ind-real-estate', 'Modern residential property'],
+  ['Education', 'ind-education', 'Online class in progress on a laptop'],
+  ['Other Growing Businesses', 'hero', 'Two colleagues with tablets walking through a data centre'],
+]
+export const INDUSTRIES_NOTE =
+  'Our solutions are designed around business processes and can be adapted to different industries based on specific operational requirements.'
+
+// 12. Solution Showcase. Illustrative concepts, not client projects: always labelled 'Solution Concept'.
+export const CASE_STUDIES = [
   {
-    title: 'ERP & Business Applications',
-    text: 'Bring essential business operations into a connected system.',
-    summary:
-      'Develop, customize, integrate or support ERP and business applications based on your operational requirements.',
-    tags: ['ERP & CRM', 'HR and inventory', 'Sales and reporting'],
-    photo: 'svc-erp',
-    alt: 'Business analytics dashboard with revenue and operations charts on a laptop',
+    title: 'Business Process Automation Platform',
+    challenge: 'Manual processes, spreadsheets and repetitive operational tasks.',
+    solution: 'Centralized workflows, approvals, notifications and dashboards.',
+    outcome: 'Improved visibility and reduced manual effort.',
+    photo: 'process',
+    alt: 'Hand mapping a business workflow on a planning board',
+  },
+  {
+    title: 'Integrated CRM & Lead Management',
+    url: 'https://integrated-crm-lead-management.b12sites.com/',
+    challenge: 'Customer and lead information spread across multiple channels.',
+    solution: 'Centralized CRM, automated follow-ups, dashboards and communication integration.',
+    outcome: 'Better lead visibility and a more structured sales process.',
+    photo: 'work-software',
+    alt: 'Business web application dashboard showing revenue and billing figures on a laptop',
+  },
+  {
+    title: 'AI-Powered Customer Support Assistant',
+    challenge: 'Teams spend significant time answering repetitive customer questions.',
+    solution: 'AI assistant connected to approved business information and workflows.',
+    outcome: 'Faster responses and reduced repetitive support workload.',
+    photo: 'work-ecommerce',
+    alt: 'Customer receiving an online order delivered in a cardboard parcel',
   },
 ]
 
-export const DIFFERENTIATORS = [
-  ['Business-first thinking', 'We understand your process, challenge and objective before recommending technology.'],
-  ['Solutions built around you', 'We design around your actual requirements instead of forcing your business into a predefined system.'],
-  ['Integration over isolation', 'We connect applications, data and workflows so your systems work together.'],
-  ['Practical technology', 'We focus on useful, maintainable solutions that address a real business need and can grow with you.'],
-  ['Long-term partnership', 'Support, enhancements and optimization can continue after launch.'],
+// 16. Final Call-to-Action
+export const FINAL_CTA_TEXT =
+  "Whether you want to automate a process, build custom software, connect your systems, implement a business application or explore AI, tell us what you're trying to solve and we'll help you explore the right technology approach."
+
+// 17. Footer
+export const FOOTER_TAGLINE = 'Technology that simplifies. Automation that scales.'
+export const FOOTER_TEXT =
+  'AstraReckon helps businesses transform complex processes into practical digital solutions through custom software, business automation, ERP, system integration and AI-powered technology.'
+// [label, Services page anchor]
+export const FOOTER_SERVICES = [
+  ['Custom Software', 'custom-business-software'],
+  ['Business Automation', 'business-automation'],
+  ['ERP & Business Applications', 'custom-business-software'],
+  ['System & API Integration', 'system-integration'],
+  ['AI Solutions', 'ai-whatsapp-automation'],
+  ['Web & Mobile Applications', 'web-mobile-applications'],
+  ['WhatsApp Automation', 'ai-whatsapp-automation'],
 ]
+
+// 20. Lead generation / contact form: requirement categories
+export const REQUIREMENT_CATEGORIES = [
+  'Custom Software',
+  'ERP-CRM',
+  'System Integration',
+  'Business Automation',
+  'Website',
+  'Mobile Application',
+  'AI Chatbot',
+  'WhatsApp Automation',
+  'Other',
+]
+
+// Sections below are not on the site at present (see App.jsx); their copy is unchanged.
 
 // Capabilities rather than unverified vendor or technology claims.
 export const EXPERTISE = [
@@ -73,63 +252,6 @@ export const EXPERTISE = [
   ['Mobile', ['Android applications', 'iOS applications']],
   ['Cloud & Data', ['Business data', 'Dashboards & reporting']],
   ['AI & Automation', ['AI assistants', 'Workflow automation', 'WhatsApp workflows']],
-]
-
-// Eight approved phases summarized into the existing six timeline entries.
-export const PROCESS = [
-  ['Discover', 'Understand the business, current processes, users, systems and objectives.'],
-  ['Analyse & Plan', 'Identify opportunities, priorities, scope, integrations and a delivery approach.'],
-  ['Design', 'Shape intuitive user experiences and practical business workflows.'],
-  ['Build & Integrate', 'Develop, connect and configure the solution in manageable stages.'],
-  ['Test & Validate', 'Check functionality, integrations, performance, usability and reliability.'],
-  ['Launch & Improve', 'Deploy the solution, support the transition and continue improving it.'],
-]
-
-export const INDUSTRIES = [
-  ['Startups & SMEs', 'Adaptable technology for growing teams and evolving business processes.', 'ind-startups', 'Growing business team planning a digital product'],
-  ['Professional Services', 'Connected workflows for client delivery, operations and reporting.', 'about-city', 'Corporate office buildings representing professional services'],
-  ['Retail & E-commerce', 'Digital tools for commerce, customer journeys and day-to-day operations.', 'ind-ecommerce', 'Customer completing an online purchase with a card and laptop'],
-  ['Trading & Distribution', 'Connected information for sales, inventory and distribution workflows.', 'work-ecommerce', 'A delivered online order representing commerce and distribution'],
-  ['Manufacturing', 'Business applications that support operational processes and information flow.', 'work-manufacturing', 'Robotic arms assembling car bodies on a factory production line'],
-  ['Other Growing Businesses', 'Solutions can also be adapted to real estate, education and other business domains.', 'process', 'Business team reviewing a project plan and workflow'],
-]
-
-// These are illustrative concepts, not claimed client projects or outcomes.
-export const CASE_STUDIES = [
-  {
-    placeholder: true,
-    title: 'Business Process Automation Platform',
-    industry: 'Business operations',
-    challenge: 'Manual processes, spreadsheets and repetitive operational tasks.',
-    solution: 'Centralized workflows, approvals, notifications and dashboards to improve visibility and reduce manual effort.',
-    tech: ['Workflow automation', 'Approvals & notifications', 'Dashboards'],
-    result: '',
-    photo: 'work-manufacturing',
-    alt: 'Robotic arms assembling car bodies on a factory production line',
-  },
-  {
-    placeholder: true,
-    title: 'Integrated CRM & Lead Management',
-    url: 'https://integrated-crm-lead-management.b12sites.com/',
-    industry: 'Sales operations',
-    challenge: 'Customer and lead information spread across multiple channels.',
-    solution: 'A centralized CRM concept with automated follow-ups, dashboards and communication integration for a more structured sales process.',
-    tech: ['CRM integration', 'Automated follow-ups', 'Sales dashboards'],
-    result: '',
-    photo: 'work-software',
-    alt: 'Business web application dashboard showing revenue and billing figures on a laptop',
-  },
-  {
-    placeholder: true,
-    title: 'AI-Powered Customer Support Assistant',
-    industry: 'Customer support',
-    challenge: 'Teams spend time answering repetitive customer questions.',
-    solution: 'An AI assistant concept connected to approved business information and workflows for faster support responses.',
-    tech: ['AI assistant', 'Business knowledge', 'Support workflows'],
-    result: '',
-    photo: 'work-ecommerce',
-    alt: 'Customer receiving an online order delivered in a cardboard parcel',
-  },
 ]
 
 export const TESTIMONIALS = [

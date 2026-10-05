@@ -1,19 +1,16 @@
 import { useEffect, useRef } from 'react'
-import { IconCheck } from '../components/Icons'
-import { PROCESS } from '../data/content'
+import ContactButton from '../components/ContactButton'
+import Flow from '../components/Flow'
+import { Arrow } from '../components/Icons'
+import { FRAMEWORK, PROCESS } from '../data/content'
 
 const pad = (n) => String(n).padStart(2, '0')
 
-// What every engagement includes — same commitments as the FAQ answers
-const ASSURANCES = [
-  ['Clear scope', 'Agree priorities and delivery approach around your requirements.'],
-  ['Collaborative delivery', 'Review progress and guide decisions as the solution takes shape.'],
-  ['Support after launch', 'Plan enhancements and improvements around your evolving needs.'],
-]
-
 // Timeline whose connecting line fills (blue → gold) as the section scrolls into view;
 // each step's node turns navy once the line reaches it.
-export default function Process() {
+// Homepage: heading + four-across timeline. How We Work page (`page`): the core framework
+// pinned on the left, the eight steps running down the right.
+export default function Process({ page = false }) {
   const listRef = useRef(null)
 
   useEffect(() => {
@@ -27,8 +24,10 @@ export default function Process() {
       raf = 0
       const r = list.getBoundingClientRect()
       const vh = window.innerHeight
-      // 0 when the timeline's top is at 85% of the screen, 1 once it reaches 45%
-      const p = still ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.4)))
+      // 0 when the list's top is at 85% of the screen; 1 after scrolling through the list
+      // (or 40% of a screen, for a short list)
+      const span = Math.max(vh * 0.4, r.height * 0.85)
+      const p = still ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / span))
       const pos = p * last
       steps.forEach((s, i) => {
         s.style.setProperty('--fill', Math.min(1, Math.max(0, pos - i)).toFixed(3))
@@ -49,6 +48,45 @@ export default function Process() {
     }
   }, [])
 
+  const timeline = (
+    <ol className={`timeline ${page ? 'timeline--vertical' : 'timeline--grid'}`} ref={listRef}>
+      {PROCESS.map(([title, text], i) => (
+        <li key={title} className="timeline__step">
+          <span className="timeline__node">{pad(i + 1)}</span>
+          <span className="timeline__line" aria-hidden="true" />
+          <h3 className="timeline__title">{title}</h3>
+          <p className="timeline__text">{text}</p>
+        </li>
+      ))}
+    </ol>
+  )
+
+  // gold on the navy card of the How We Work page, navy on the homepage band
+  const cta = (
+    <ContactButton className={`btn ${page ? 'btn--gold' : 'btn--primary'}`}>
+      Let&rsquo;s Discuss Your Requirement <Arrow />
+    </ContactButton>
+  )
+
+  if (page) {
+    return (
+      <section className="section process process--page" id="process">
+        <div className="container grid process__layout">
+          <aside className="process__aside">
+            <p className="eyebrow" data-reveal>Core framework</p>
+            <p className="process__framework" data-reveal style={{ '--d': '.05s' }}>
+              {FRAMEWORK.split(' • ').map((word) => (
+                <span key={word}>{word}</span>
+              ))}
+            </p>
+            <div data-reveal style={{ '--d': '.1s' }}>{cta}</div>
+          </aside>
+          <div className="process__steps">{timeline}</div>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section className="section process" id="process">
       <div className="container">
@@ -59,33 +97,17 @@ export default function Process() {
               From Business Problem to <span className="accent">Business Solution.</span>
             </h2>
           </div>
-          <p className="lead sec-head__aside" data-reveal style={{ '--d': '.1s' }}>
-            Understand the process, identify opportunities, plan the approach, build and integrate, then support continued improvement.
-          </p>
+          <div className="sec-head__aside" data-reveal style={{ '--d': '.1s' }}>
+            <Flow />
+          </div>
         </div>
 
-        <ol className="timeline" ref={listRef}>
-          {PROCESS.map(([title, text], i) => (
-            <li key={title} className="timeline__step">
-              <span className="timeline__node">{pad(i + 1)}</span>
-              <span className="timeline__line" aria-hidden="true" />
-              <h3 className="timeline__title">{title}</h3>
-              <p className="timeline__text">{text}</p>
-            </li>
-          ))}
-        </ol>
+        {timeline}
 
-        <ul className="process__notes" data-reveal>
-          {ASSURANCES.map(([title, text]) => (
-            <li key={title}>
-              <IconCheck className="icon process__check" />
-              <div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="process__cta" data-reveal>
+          <p className="process__cta-text">{FRAMEWORK}</p>
+          {cta}
+        </div>
       </div>
     </section>
   )

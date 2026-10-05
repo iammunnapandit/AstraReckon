@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { Arrow } from '../components/Icons'
 import Photo from '../components/Photo'
-import { SERVICES } from '../data/content'
+import { SERVICES, SERVICES_INTRO } from '../data/content'
 
 const pad = (n) => String(n).padStart(2, '0')
+const PANEL_CAPS = 6 // capabilities shown per panel; the Services page lists them all
 
 // Stacked service panels: each one sticks below the header and the next slides up over it.
 // As a panel is covered it eases back (slight scale + shade) so the stack reads in depth.
@@ -50,13 +51,13 @@ export default function Services() {
             </h2>
           </div>
           <p className="lead services__aside" data-reveal style={{ '--d': '.1s' }}>
-            Our five core areas are custom software and ERP, integration, automation, web and mobile, and practical AI.
+            {SERVICES_INTRO}
           </p>
         </div>
 
         <ol className="svc-stack" ref={listRef}>
-          {SERVICES.map(({ title, summary, tags, photo, alt }, i) => (
-            <li key={title} className="svc-stack__item" style={{ '--i': i }}>
+          {SERVICES.map(({ slug, title, summary, capabilities, photo, alt }, i) => (
+            <li key={slug} className="svc-stack__item" style={{ '--i': i }}>
               <article className="svc-panel">
                 <div className="svc-panel__content">
                   <p className="svc-panel__index">
@@ -67,13 +68,13 @@ export default function Services() {
                   <div className="svc-panel__caps">
                     <p className="svc-panel__label">Capabilities</p>
                     <ul>
-                      {tags.map((t) => (
+                      {capabilities.slice(0, PANEL_CAPS).map((t) => (
                         <li key={t}>{t}</li>
                       ))}
                     </ul>
                   </div>
-                  <a className="svc-panel__link" href="#contact">
-                    Discuss this service <Arrow />
+                  <a className="svc-panel__link" href={`/services/#${slug}`}>
+                    Explore this service <Arrow />
                   </a>
                 </div>
                 <Photo
@@ -89,12 +90,11 @@ export default function Services() {
         </ol>
 
         <div className="services__cta" data-reveal>
-          <p>
-            <strong>Not sure where to start?</strong> Tell us what you are trying to solve and we’ll help explore the
-            right technology approach.
-          </p>
-          <a className="btn btn--primary" href="#work">
+          <a className="btn btn--primary" href="/solutions/">
             Explore Our Solutions <Arrow />
+          </a>
+          <a className="btn btn--secondary" href="/services/">
+            View All Services
           </a>
         </div>
       </div>

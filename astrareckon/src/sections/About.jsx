@@ -1,9 +1,16 @@
 import { Arrow, IconMail, Sparkle } from '../components/Icons'
+import ContactButton from '../components/ContactButton'
 import Photo from '../components/Photo'
+import { ABOUT_TEXT, CONTACT_EMAIL, VALUES } from '../data/content'
 
-const EMAIL = 'astrareckon@gmail.com'
+const pad = (n) => String(n).padStart(2, '0')
 
-export default function About() {
+// Homepage: the opening two paragraphs and a link to the About page.
+// About page (`full`): every paragraph plus the approach / values row.
+export default function About({ full = false }) {
+  const [lead, ...rest] = ABOUT_TEXT
+  const body = full ? rest : rest.slice(0, 1)
+
   return (
     <section className="section about" id="about">
       <div className="container grid about__grid">
@@ -25,7 +32,7 @@ export default function About() {
           />
           <figure className="about__badge">
             <Sparkle className="icon about__badge-star" />
-            <blockquote>Understand the business. Build the right solution.</blockquote>
+            <blockquote>{VALUES[0][0]}</blockquote>
           </figure>
         </div>
 
@@ -35,25 +42,47 @@ export default function About() {
             Technology Built Around <span className="accent">Your Business.</span>
           </h2>
           <p className="lead" data-reveal style={{ '--d': '.1s' }}>
-            AstraReckon helps businesses simplify operations, automate repetitive processes, connect existing systems
-            and build software around the way they actually work.
+            {lead}
           </p>
-          <p className="body" data-reveal style={{ '--d': '.15s' }}>
-            We work with businesses managing manual processes, spreadsheets, disconnected systems or software that no
-            longer fits. We understand the problem first, choose a practical approach and improve the solution as the
-            business grows.
-          </p>
+          {body.map((text, i) => (
+            <p key={text} className="body" data-reveal style={{ '--d': `${0.15 + i * 0.05}s` }}>
+              {text}
+            </p>
+          ))}
 
           <div className="about__actions" data-reveal style={{ '--d': '.2s' }}>
-            <a className="btn btn--primary" href="#services">
-              Discover AstraReckon <Arrow />
-            </a>
-            <a className="about__mail" href={`mailto:${EMAIL}`}>
-              <IconMail /> {EMAIL}
+            {full ? (
+              <ContactButton className="btn btn--primary">
+                Talk to Our Experts <Arrow />
+              </ContactButton>
+            ) : (
+              <a className="btn btn--primary" href="/about/">
+                Discover AstraReckon <Arrow />
+              </a>
+            )}
+            <a className="about__mail" href={`mailto:${CONTACT_EMAIL}`}>
+              <IconMail /> {CONTACT_EMAIL}
             </a>
           </div>
         </div>
       </div>
+
+      {full && (
+        <div className="container values">
+          <p className="eyebrow" data-reveal>
+            Approach / Values
+          </p>
+          <ol className="values__grid">
+            {VALUES.map(([title, text], i) => (
+              <li key={title} className="value" data-reveal style={{ '--d': `${i * 0.06}s` }}>
+                <span className="value__num">{pad(i + 1)}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
     </section>
   )
 }
