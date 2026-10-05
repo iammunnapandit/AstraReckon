@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ContactContext } from './contactContext'
-import { Arrow, IconCheck, IconClose, IconMail } from './Icons'
-import { CONTACT_EMAIL, FINAL_CTA_TEXT, REQUIREMENT_CATEGORIES, SERVICES } from '../data/content'
+import { Arrow, IconCheck, IconClose } from './Icons'
+import { CONTACT_EMAIL } from '../data/content'
 
 // Web3Forms emails each enquiry to the inbox registered for this key (client-side by design).
 const WEB3FORMS_ACCESS_KEY = '0b6b49b2-f70d-4e6a-b94b-b8b8e424c0bd'
@@ -52,16 +52,11 @@ function ContactDialog({ request, onClose }) {
     if (isOpen && !dialog.open) {
       dialog.showModal()
       document.documentElement.classList.add('modal-open')
-      const category = SERVICES.find((s) => s.title === service)?.category
-      const form = formRef.current
-      if (form) {
-        if (category) form.elements.requirement.value = category
-        form.elements.name.focus()
-      }
+      formRef.current?.elements.name.focus()
     } else if (!isOpen && dialog.open) {
       dialog.close()
     }
-  }, [isOpen, service])
+  }, [isOpen])
 
   const handleClose = () => {
     document.documentElement.classList.remove('modal-open')
@@ -74,7 +69,7 @@ function ContactDialog({ request, onClose }) {
     const form = event.currentTarget
     const formData = new FormData(form)
     formData.append('access_key', WEB3FORMS_ACCESS_KEY)
-    formData.append('subject', `New AstraReckon website enquiry: ${formData.get('requirement')}`)
+    formData.append('subject', `New AstraReckon website enquiry${service ? `: ${service}` : ''}`)
     formData.append('from_name', 'AstraReckon Website')
     setStatus({ type: 'sending', message: '' })
 
@@ -119,92 +114,74 @@ function ContactDialog({ request, onClose }) {
           <IconClose />
         </button>
 
-        <aside className="contact-dialog__aside">
+        <header className="contact-dialog__head">
           <h2 id="contact-dialog-title" className="contact-dialog__title">
             Have a Business Challenge in Mind?
           </h2>
           <p className="contact-dialog__sub">Let&rsquo;s Turn It Into a Digital Solution.</p>
-          <p className="contact-dialog__text">{FINAL_CTA_TEXT}</p>
-          <a className="contact-dialog__mail" href={`mailto:${CONTACT_EMAIL}`}>
-            <IconMail /> {CONTACT_EMAIL}
-          </a>
-        </aside>
+        </header>
 
-        <div className="contact-dialog__main">
-          {sent ? (
-            <div className="contact-dialog__done" role="status">
-              <span className="contact-dialog__done-icon">
-                <IconCheck />
-              </span>
-              <h3>{status.message}</h3>
-              <button type="button" className="btn btn--primary" onClick={() => dialogRef.current.close()}>
-                Close
-              </button>
+        {sent ? (
+          <div className="contact-dialog__done" role="status">
+            <span className="contact-dialog__done-icon">
+              <IconCheck />
+            </span>
+            <h3>{status.message}</h3>
+            <button type="button" className="btn btn--primary" onClick={() => dialogRef.current.close()}>
+              Close
+            </button>
+          </div>
+        ) : (
+          <form ref={formRef} className="enquiry" onSubmit={submitEnquiry}>
+            <div className="contact-form__trap" aria-hidden="true">
+              <input name="botcheck" type="checkbox" tabIndex="-1" style={{ display: 'none' }} />
             </div>
-          ) : (
-            <form ref={formRef} className="enquiry" onSubmit={submitEnquiry}>
-              <div className="contact-form__trap" aria-hidden="true">
-                <input name="botcheck" type="checkbox" tabIndex="-1" style={{ display: 'none' }} />
-              </div>
-              {/* where the enquiry started, for the team reading it */}
-              <input type="hidden" name="enquiry_from" value={service ? `${service} (${window.location.pathname})` : window.location.pathname} />
+            {/* where the enquiry started, for the team reading it */}
+            <input type="hidden" name="enquiry_from" value={service ? `${service} (${window.location.pathname})` : window.location.pathname} />
 
-              <div className="contact-form__grid">
-                <label className="contact-field">
-                  <span>Name</span>
-                  <input name="name" type="text" autoComplete="name" required />
-                </label>
+            <div className="contact-form__grid">
+              <label className="contact-field">
+                <span>Name</span>
+                <input name="name" type="text" autoComplete="name" required />
+              </label>
 
-                <label className="contact-field">
-                  <span>
-                    Company <small>(optional)</small>
-                  </span>
-                  <input name="company" type="text" autoComplete="organization" />
-                </label>
+              <label className="contact-field">
+                <span>
+                  Company <small>(optional)</small>
+                </span>
+                <input name="company" type="text" autoComplete="organization" />
+              </label>
 
-                <label className="contact-field">
-                  <span>Business Email</span>
-                  <input name="email" type="email" autoComplete="email" required />
-                </label>
+              <label className="contact-field">
+                <span>Business Email</span>
+                <input name="email" type="email" autoComplete="email" required />
+              </label>
 
-                <label className="contact-field">
-                  <span>Phone / WhatsApp</span>
-                  <input name="phone" type="tel" autoComplete="tel" required />
-                </label>
+              <label className="contact-field">
+                <span>Phone / WhatsApp</span>
+                <input name="phone" type="tel" autoComplete="tel" required />
+              </label>
 
-                <label className="contact-field contact-field--full">
-                  <span>Requirement category</span>
-                  <select name="requirement" defaultValue="" required>
-                    <option value="" disabled>
-                      Select a category
-                    </option>
-                    {REQUIREMENT_CATEGORIES.map((c) => (
-                      <option key={c}>{c}</option>
-                    ))}
-                  </select>
-                </label>
+              <label className="contact-field contact-field--full">
+                <span>Tell us about your requirement</span>
+                <textarea name="message" rows="3" required />
+              </label>
+            </div>
 
-                <label className="contact-field contact-field--full">
-                  <span>Tell us about your requirement</span>
-                  <textarea name="message" rows="4" required />
-                </label>
-              </div>
-
-              <div className="contact-form__actions">
-                <button className="btn btn--primary" type="submit" disabled={status.type === 'sending'}>
-                  {status.type === 'sending' ? 'Sending…' : 'Discuss My Project'}
-                  {status.type !== 'sending' && <Arrow />}
-                </button>
-                <p>Your enquiry will be emailed directly to our team.</p>
-              </div>
-              {status.type === 'error' && (
-                <p className="contact-form__status" data-state="error" role="alert">
-                  {status.message}
-                </p>
-              )}
-            </form>
-          )}
-        </div>
+            <button className="btn btn--primary enquiry__submit" type="submit" disabled={status.type === 'sending'}>
+              {status.type === 'sending' ? 'Sending…' : 'Discuss My Project'}
+              {status.type !== 'sending' && <Arrow />}
+            </button>
+            {status.type === 'error' && (
+              <p className="contact-form__status" data-state="error" role="alert">
+                {status.message}
+              </p>
+            )}
+            <p className="enquiry__alt">
+              Or email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            </p>
+          </form>
+        )}
       </div>
     </dialog>
   )

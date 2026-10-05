@@ -116,7 +116,13 @@
 }
 
 .logo--teamwork {
-  height: 72px;
+  height: 58px;
+}
+
+@media (max-width: 1024px) {
+  .logo--teamwork {
+    height: 50px;
+  }
 }
 
 .header__nav,
@@ -3089,12 +3095,12 @@
   transform: translateX(3px);
 }
 
-/* ---------- enquiry popup: native <dialog>, navy introduction beside the form ---------- */
+/* ---------- enquiry popup: native <dialog>, a compact single-column card ---------- */
 
 .contact-dialog {
-  width: min(1000px, calc(100% - 32px));
+  width: min(540px, calc(100% - 24px));
   max-width: none;
-  max-height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 24px);
   margin: auto;
   padding: 0;
   overflow: auto;
@@ -3102,25 +3108,26 @@
   color: var(--text);
   background: #fff;
   border: 0;
-  border-radius: 16px;
+  border-top: 3px solid var(--gold);
+  border-radius: 14px;
   box-shadow: 0 40px 90px -30px rgba(7, 26, 61, 0.6);
 }
 
 .contact-dialog[open] {
-  animation: dialog-in 0.35s var(--ease);
+  animation: dialog-in 0.3s var(--ease);
 }
 
 .contact-dialog::backdrop {
-  background: rgba(7, 26, 61, 0.55);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  background: rgba(7, 26, 61, 0.5);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   animation: backdrop-in 0.3s var(--ease);
 }
 
 @keyframes dialog-in {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.98);
+    transform: translateY(14px) scale(0.98);
   }
 }
 
@@ -3132,20 +3139,18 @@
 
 .contact-dialog__panel {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.3fr);
+  padding: clamp(22px, 4vw, 32px);
 }
 
 .contact-dialog__close {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 1;
+  top: 12px;
+  right: 12px;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  color: var(--text-2);
+  width: 36px;
+  height: 36px;
+  color: var(--text-3);
   border-radius: 50%;
   transition:
     background-color 0.2s var(--ease),
@@ -3158,122 +3163,95 @@
 }
 
 .contact-dialog__close .icon {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
-.contact-dialog__aside {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: clamp(28px, 3.6vw, 44px);
-  color: rgba(255, 255, 255, 0.75);
-  background:
-    radial-gradient(420px 300px at 0% 100%, rgba(13, 95, 168, 0.5), transparent 70%),
-    linear-gradient(150deg, var(--bg-deep), var(--brand));
-}
-
-.contact-dialog__aside::after {
-  content: '';
-  position: absolute;
-  right: -20px;
-  bottom: -20px;
-  z-index: -1;
-  width: 200px;
-  height: 200px;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.2px, transparent 1.3px);
-  background-size: 16px 16px;
-  -webkit-mask-image: radial-gradient(circle at 100% 100%, #000, transparent 70%);
-  mask-image: radial-gradient(circle at 100% 100%, #000, transparent 70%);
+.contact-dialog__head {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding-right: 36px;
 }
 
 .contact-dialog__title {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--brand);
   text-wrap: balance;
 }
 
 .contact-dialog__sub {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: #8ec1f5;
-}
-
-.contact-dialog__text {
   font-size: 0.9375rem;
-  line-height: 1.65;
-}
-
-.contact-dialog__mail {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: auto;
-  padding-top: 18px;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: #fff;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.contact-dialog__mail .icon {
-  color: var(--gold-light);
-}
-
-.contact-dialog__mail:hover {
-  color: var(--gold-light);
-}
-
-.contact-dialog__main {
-  padding: clamp(28px, 3.6vw, 44px);
-  padding-top: clamp(40px, 4.4vw, 52px);
+  color: var(--text-2);
 }
 
 .enquiry {
   display: grid;
-  gap: 20px;
+  gap: 16px;
+}
+
+.enquiry .contact-form__grid {
+  gap: 14px 12px;
+}
+
+.enquiry .contact-field textarea {
+  min-height: 96px;
+}
+
+.enquiry__submit.btn {
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+}
+
+.enquiry__alt {
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--text-3);
+}
+
+.enquiry__alt a {
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.enquiry__alt a:hover {
+  color: var(--brand-blue);
 }
 
 /* Sent: a confirmation in place of the form */
 .contact-dialog__done {
   display: grid;
   justify-items: center;
-  align-content: center;
-  gap: 18px;
-  min-height: 100%;
-  padding: 40px 12px;
+  gap: 16px;
+  padding: 12px 0 8px;
   text-align: center;
 }
 
 .contact-dialog__done-icon {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
   color: #176b3a;
   background: #e7f5ec;
   border-radius: 50%;
 }
 
 .contact-dialog__done-icon .icon {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   stroke-width: 2.25;
 }
 
 .contact-dialog__done h3 {
   max-width: 20em;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.4;
   color: var(--brand);
@@ -3358,26 +3336,9 @@
   outline-offset: 1px;
 }
 
-.contact-form__actions {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 14px 18px;
-}
-
-.contact-form__actions .btn {
-  min-height: 48px;
-}
-
-.contact-form__actions .btn:disabled {
+.enquiry__submit:disabled {
   cursor: wait;
   opacity: 0.72;
-}
-
-.contact-form__actions p {
-  color: var(--text-3);
-  font-size: 0.75rem;
-  line-height: 1.45;
 }
 
 .contact-form__trap {
@@ -3409,45 +3370,6 @@
   }
 }
 
-/* Phones: the popup fills the screen, its introduction shrinks to a heading */
-@media (max-width: 760px) {
-  .contact-dialog {
-    width: 100%;
-    height: 100dvh;
-    max-height: 100dvh;
-    border-radius: 0;
-  }
-
-  .contact-dialog__panel {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-dialog__aside {
-    gap: 6px;
-    padding: 22px 64px 22px 20px;
-  }
-
-  .contact-dialog__text,
-  .contact-dialog__mail {
-    display: none;
-  }
-
-  .contact-dialog__close {
-    top: 12px;
-    right: 12px;
-    color: #fff;
-  }
-
-  .contact-dialog__close:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.12);
-  }
-
-  .contact-dialog__main {
-    padding: 22px 20px 28px;
-  }
-}
-
 @media (max-width: 640px) {
   .solutions-showcase__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -3459,15 +3381,6 @@
 
   .contact-field--full {
     grid-column: auto;
-  }
-
-  .contact-form__actions {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .contact-form__actions .btn {
-    width: 100%;
-    justify-content: center;
   }
 }
 

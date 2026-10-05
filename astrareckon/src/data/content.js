@@ -48,8 +48,7 @@ export const VALUES = [
   ['Built for Growth', 'Design solutions that can evolve as business requirements, users and operations grow.'],
 ]
 
-// 6. Our Services: the five core areas. `slug` is the anchor on the Services page;
-// `category` pre-selects the enquiry form's requirement category where one matches.
+// 6. Our Services: the five core areas. `slug` is the anchor on the Services page.
 export const SERVICES_INTRO =
   'We help businesses digitize, connect and automate their operations through practical technology solutions designed around their processes.'
 export const SERVICES = [
@@ -68,7 +67,6 @@ export const SERVICES = [
       'Business dashboards',
       'Internal business applications',
     ],
-    category: 'Custom Software',
     photo: 'svc-software',
     alt: 'Software engineer working across multiple monitors of application code',
   },
@@ -85,7 +83,6 @@ export const SERVICES = [
       'Payment/service integrations',
       'Connected business workflows',
     ],
-    category: 'System Integration',
     photo: 'svc-consulting',
     alt: 'Technology team mapping connected business systems on a whiteboard',
   },
@@ -103,7 +100,6 @@ export const SERVICES = [
       'Document/process workflows',
       'WhatsApp workflows',
     ],
-    category: 'Business Automation',
     photo: 'svc-automation',
     alt: 'Engineer programming an automated production system',
   },
@@ -121,7 +117,6 @@ export const SERVICES = [
       'E-commerce applications',
       'Custom digital platforms',
     ],
-    category: '',
     photo: 'svc-web-mobile',
     alt: 'Mobile app in hand with the matching desktop web application behind it',
   },
@@ -139,7 +134,6 @@ export const SERVICES = [
       'WhatsApp lead capture',
       'Conversational business workflows',
     ],
-    category: '',
     photo: 'svc-seo',
     alt: 'Business dashboard displaying operational metrics and reporting data',
   },
@@ -228,19 +222,6 @@ export const FOOTER_SERVICES = [
   ['AI Solutions', 'ai-whatsapp-automation'],
   ['Web & Mobile Applications', 'web-mobile-applications'],
   ['WhatsApp Automation', 'ai-whatsapp-automation'],
-]
-
-// 20. Lead generation / contact form: requirement categories
-export const REQUIREMENT_CATEGORIES = [
-  'Custom Software',
-  'ERP-CRM',
-  'System Integration',
-  'Business Automation',
-  'Website',
-  'Mobile Application',
-  'AI Chatbot',
-  'WhatsApp Automation',
-  'Other',
 ]
 
 // Sections below are not on the site at present (see App.jsx); their copy is unchanged.
