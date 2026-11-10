@@ -112,20 +112,10 @@ export default function Header({ page }) {
                                 </span>
                                 <span className="subnav__text">
                                   <b>{s.title}</b>
-                                  <small>{s.summary}</small>
                                 </span>
                               </a>
                             </li>
                           ))}
-                          <li>
-                            <a className="subnav__all" href="/services/">
-                              <span className="subnav__all-label">Our Services</span>
-                              <b>Technology Solutions for Modern Businesses</b>
-                              <span className="subnav__all-cta">
-                                View all services <Arrow />
-                              </span>
-                            </a>
-                          </li>
                         </ul>
                       </div>
                     )}

@@ -1,16 +1,28 @@
-import { IconCode, IconDevices, IconLayers, IconWorkflow, Sparkle } from './Icons'
+import { IconCode, IconLayers, IconWorkflow } from './Icons'
+import customSoftwareIcon from '../assets/icons/services/custom-software.png'
+import dynamics365foIcon from '../assets/icons/services/dynamics-365fo.png'
+import mobileApplicationsIcon from '../assets/icons/services/mobile-applications.png'
+import aiAutomationIcon from '../assets/icons/services/ai-automation.png'
 
-// One line icon per core service area, keyed by the service slug in content.js
+const IMAGE_ICONS = {
+  'custom-business-software': customSoftwareIcon,
+  'dynamics-365fo': dynamics365foIcon,
+  'web-mobile-applications': mobileApplicationsIcon,
+  'ai-whatsapp-automation': aiAutomationIcon,
+}
+
+// Use the supplied artwork where available; keep simple line icons for the other service areas.
 const ICONS = {
-  'custom-business-software': IconCode,
-  'dynamics-365fo': IconLayers,
   'system-integration': IconLayers,
   'business-automation': IconWorkflow,
-  'web-mobile-applications': IconDevices,
-  'ai-whatsapp-automation': Sparkle,
 }
 
 export default function ServiceIcon({ slug, className = 'icon' }) {
+  const image = IMAGE_ICONS[slug]
+  if (image) {
+    return <img className={`${className} service-icon-image`} src={image} alt="" aria-hidden="true" />
+  }
+
   const Icon = ICONS[slug] ?? IconCode
   return <Icon className={className} />
 }
