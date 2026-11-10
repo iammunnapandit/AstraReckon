@@ -1,16 +1,21 @@
 import { useRef } from 'react'
-import { Arrow, IconCheck, IconLayers, IconWorkflow, Sparkle } from '../components/Icons'
+import { Arrow, IconCheck } from '../components/Icons'
 import ContactButton from '../components/ContactButton'
 import HeroBackground from '../components/HeroBackground'
 import { FRAMEWORK, HERO_SUPPORT, HERO_TEXT } from '../data/content'
+import customSoftwareIcon from '../assets/icons/services/custom-software.png'
+import dynamics365Icon from '../assets/icons/services/dynamics-365fo.png'
+import mobileApplicationsIcon from '../assets/icons/services/mobile-applications.png'
+import aiAutomationIcon from '../assets/icons/services/ai-automation.png'
 // Previous video background — swap back by restoring this import and the <video> below.
 // import heroVideo from '../assets/video/abstract-background.mp4'
 
-// Glass chips floating around the globe: integration → automation → intelligence (doc 3, hero visual)
-const CHIPS = [
-  ['a', IconLayers, 'System Integration', 'API integration'],
-  ['b', IconWorkflow, 'Business Automation', 'Workflow automation'],
-  ['c', Sparkle, 'AI & WhatsApp Automation', 'AI business assistants'],
+// Core services are positioned around the globe as a single, aligned set.
+const SERVICES = [
+  ['a', customSoftwareIcon, 'Custom Software'],
+  ['b', dynamics365Icon, 'Dynamics 365FO'],
+  ['c', mobileApplicationsIcon, 'Mobile Applications'],
+  ['d', aiAutomationIcon, 'AI Automation'],
 ]
 
 export default function Hero() {
@@ -45,7 +50,7 @@ export default function Hero() {
           </p>
           <div className="hero__ctas" data-reveal style={{ '--d': '.15s' }}>
             <ContactButton className="btn btn--primary">
-              Talk to Our Experts <Arrow />
+              Request a Demo <Arrow />
             </ContactButton>
             <a className="btn btn--secondary" href="/solutions/">
               Explore Our Solutions
@@ -62,18 +67,17 @@ export default function Hero() {
         </div>
 
         {/* The globe is drawn on the background canvas, centred on this box; the box takes the drag */}
-        <div className="hero__visual" ref={visualRef} aria-hidden="true">
-          {CHIPS.map(([key, Icon, title, text]) => (
-            <div key={key} className={`hero-chip hero-chip--${key}`}>
-              <span className="hero-chip__icon">
-                <Icon />
-              </span>
-              <span className="hero-chip__text">
+        <div className="hero__visual" ref={visualRef}>
+          <ul className="hero__services" aria-label="Core services">
+            {SERVICES.map(([key, icon, title]) => (
+              <li key={key}>
+                <span className="hero__service-icon">
+                  <img src={icon} alt="" />
+                </span>
                 <b>{title}</b>
-                <small>{text}</small>
-              </span>
-            </div>
-          ))}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

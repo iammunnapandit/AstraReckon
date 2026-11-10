@@ -137,7 +137,7 @@ export default function Header({ page }) {
 
           <div className="header__actions">
             <ContactButton className="btn btn--primary btn--sm header__cta">
-              Talk to Our Experts <Arrow />
+              Request a Demo <Arrow />
             </ContactButton>
             <button
               type="button"
@@ -215,7 +215,7 @@ export default function Header({ page }) {
 
           <div className="mobile-menu__foot">
             <ContactButton className="btn btn--primary" onClick={close}>
-              Talk to Our Experts <Arrow />
+              Request a Demo <Arrow />
             </ContactButton>
             <div className="mobile-menu__contact">
               <span className="label">Contact</span>
