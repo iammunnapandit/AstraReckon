@@ -17,7 +17,7 @@ export default function ServicesDetail() {
             <Photo
               name={photo}
               alt={alt}
-              className="svc-detail__photo"
+              className={`svc-detail__photo${slug === 'dynamics-365fo' ? ' svc-detail__photo--contain' : ''}`}
               sizes="(max-width: 1024px) 100vw, 45vw"
             />
             <div className="svc-detail__body">

@@ -48,7 +48,7 @@ export const VALUES = [
   ['Built for Growth', 'Design solutions that can evolve as business requirements, users and operations grow.'],
 ]
 
-// 6. Our Services: the five core areas. `slug` is the anchor on the Services page.
+// 6. Our Services: the six core areas. `slug` is the anchor on the Services page.
 export const SERVICES_INTRO =
   'We help businesses digitize, connect and automate their operations through practical technology solutions designed around their processes.'
 export const SERVICES = [
@@ -67,8 +67,25 @@ export const SERVICES = [
       'Business dashboards',
       'Internal business applications',
     ],
-    photo: 'svc-software',
-    alt: 'Software engineer working across multiple monitors of application code',
+    photo: 'service-custom-software',
+    alt: 'Tablet displaying software and database development concepts',
+  },
+  {
+    slug: 'dynamics-365fo',
+    title: 'Dynamics 365FO',
+    summary: 'Connect finance, supply chain and operational processes with Microsoft Dynamics 365 Finance & Operations.',
+    capabilities: [
+      'Finance and accounting',
+      'Procurement and sourcing',
+      'Inventory and warehouse management',
+      'Supply chain management',
+      'Production control',
+      'Reporting and analytics',
+      'Data migration and integrations',
+      'Configuration and support',
+    ],
+    photo: 'service-dynamics-365fo',
+    alt: 'Microsoft Dynamics 365 business applications ecosystem infographic',
   },
   {
     slug: 'system-integration',
@@ -83,8 +100,8 @@ export const SERVICES = [
       'Payment/service integrations',
       'Connected business workflows',
     ],
-    photo: 'svc-consulting',
-    alt: 'Technology team mapping connected business systems on a whiteboard',
+    photo: 'service-system-integration',
+    alt: 'Business systems connected through a mobile integration workflow',
   },
   {
     slug: 'business-automation',
@@ -100,8 +117,8 @@ export const SERVICES = [
       'Document/process workflows',
       'WhatsApp workflows',
     ],
-    photo: 'svc-automation',
-    alt: 'Engineer programming an automated production system',
+    photo: 'service-business-automation',
+    alt: 'Business automation workflow displayed on a mobile device',
   },
   {
     slug: 'web-mobile-applications',
@@ -117,8 +134,8 @@ export const SERVICES = [
       'E-commerce applications',
       'Custom digital platforms',
     ],
-    photo: 'svc-web-mobile',
-    alt: 'Mobile app in hand with the matching desktop web application behind it',
+    photo: 'service-web-mobile',
+    alt: 'Illustrated mobile and web application interfaces',
   },
   {
     slug: 'ai-whatsapp-automation',
@@ -134,8 +151,8 @@ export const SERVICES = [
       'WhatsApp lead capture',
       'Conversational business workflows',
     ],
-    photo: 'svc-seo',
-    alt: 'Business dashboard displaying operational metrics and reporting data',
+    photo: 'service-ai-whatsapp',
+    alt: 'WhatsApp messaging symbols connected through digital workflows',
   },
 ]
 
@@ -212,10 +229,11 @@ export const FINAL_CTA_TEXT =
 // 17. Footer
 export const FOOTER_TAGLINE = 'Technology that simplifies. Automation that scales.'
 export const FOOTER_TEXT =
-  'AstraReckon helps businesses transform complex processes into practical digital solutions through custom software, business automation, ERP, system integration and AI-powered technology.'
+  'AstraReckon helps businesses transform complex processes into practical digital solutions through custom software, Dynamics 365FO, business automation, system integration and AI-powered technology.'
 // [label, Services page anchor]
 export const FOOTER_SERVICES = [
   ['Custom Software', 'custom-business-software'],
+  ['Dynamics 365FO', 'dynamics-365fo'],
   ['Business Automation', 'business-automation'],
   ['ERP & Business Applications', 'custom-business-software'],
   ['System & API Integration', 'system-integration'],

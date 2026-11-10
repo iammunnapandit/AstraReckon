@@ -81,7 +81,7 @@ export default function Services() {
                   name={photo}
                   alt={alt}
                   reveal={false}
-                  className="svc-panel__photo"
+                  className={`svc-panel__photo${slug === 'dynamics-365fo' ? ' svc-panel__photo--contain' : ''}`}
                   sizes="(max-width: 760px) 100vw, 45vw"
                 />
               </article>

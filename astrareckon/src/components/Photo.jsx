@@ -7,7 +7,7 @@ export default function Photo({ name, alt, sizes = '100vw', eager = false, posit
     <div className={`photo ${className}`} data-reveal={reveal ? 'image' : undefined}>
       <img
         src={src}
-        srcSet={`${sm} 900w, ${src} 1920w`}
+        srcSet={sm !== src ? `${sm} 900w, ${src} 1920w` : undefined}
         sizes={sizes}
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}

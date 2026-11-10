@@ -1,11 +1,11 @@
 hero 1573164713988-8665fc963095
 why 1531482615713-2afd69097998
-svc-software 1580894908361-967195033215
-svc-erp 1460925895917-afdab827c52f
-svc-automation 1581091226825-a6a2a5aee158
-svc-seo 1551288049-bebda4e38f71
-svc-web-mobile 1551650975-87deedd944c3
-svc-consulting 1573166364524-d9dbfd8bbf83
+service-custom-software uploaded originals/custom-software-development.jpg
+service-dynamics-365fo uploaded service-dynamics-365fo.png
+service-system-integration uploaded originals/system-integration.jpg
+service-business-automation uploaded originals/business-automation.jpg
+service-web-mobile uploaded originals/web-mobile-applications.jpg
+service-ai-whatsapp uploaded originals/whatsapp-ai-automation.jpg
 about 1552664730-d307ca884978
 expertise 1558494949-ef010cbdcc31
 process 1531403009284-440f080d1e12

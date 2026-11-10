@@ -1110,8 +1110,10 @@
   overflow: hidden;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 12px 32px -26px rgba(11, 43, 97, 0.35);
+  border-radius: 16px;
+  box-shadow:
+    0 24px 60px -40px rgba(11, 43, 97, 0.44),
+    0 6px 18px rgba(11, 43, 97, 0.05);
   /* --cover (0..1) is set by Services.jsx as the next panel slides over this one */
   transform: scale(calc(1 - var(--cover, 0) * 0.05));
   transform-origin: 50% 0;
@@ -1235,11 +1237,19 @@
 
 .svc-panel__photo {
   height: 100%;
-  border-radius: 6px;
+  border-radius: 12px;
 }
 
 .svc-panel__photo img {
-  filter: saturate(0.9) contrast(1.04);
+  filter: none;
+}
+
+.svc-panel__photo--contain {
+  background: #fff;
+}
+
+.svc-panel__photo--contain img {
+  object-fit: contain;
 }
 
 /* Closing line under the stack */
@@ -3709,6 +3719,18 @@
   aspect-ratio: 4 / 3;
   border-radius: 10px;
   box-shadow: 0 24px 48px -36px rgba(11, 43, 97, 0.45);
+}
+
+.svc-detail__photo img {
+  filter: none;
+}
+
+.svc-detail__photo--contain {
+  background: #fff;
+}
+
+.svc-detail__photo--contain img {
+  object-fit: contain;
 }
 
 .svc-detail__body {

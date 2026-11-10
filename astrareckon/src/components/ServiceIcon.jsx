@@ -3,6 +3,7 @@ import { IconCode, IconDevices, IconLayers, IconWorkflow, Sparkle } from './Icon
 // One line icon per core service area, keyed by the service slug in content.js
 const ICONS = {
   'custom-business-software': IconCode,
+  'dynamics-365fo': IconLayers,
   'system-integration': IconLayers,
   'business-automation': IconWorkflow,
   'web-mobile-applications': IconDevices,
