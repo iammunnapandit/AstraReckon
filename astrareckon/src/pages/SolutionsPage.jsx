@@ -12,7 +12,7 @@ export default function SolutionsPage() {
         eyebrow="Solutions"
         title={
           <>
-            Solution <span className="accent">Showcase.</span>
+            Business <span className="accent">Solution Concepts.</span>
           </>
         }
       >

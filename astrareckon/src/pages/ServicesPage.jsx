@@ -13,7 +13,7 @@ export default function ServicesPage() {
         eyebrow="Our Services"
         title={
           <>
-            Technology Solutions for <span className="accent">Modern Businesses.</span>
+            Custom Software, ERP &amp; <span className="accent">Automation Services.</span>
           </>
         }
       >
