@@ -1,28 +1,22 @@
-import { IconCode, IconLayers, IconWorkflow } from './Icons'
-import customSoftwareIcon from '../assets/icons/services/custom-software.png'
-import dynamics365foIcon from '../assets/icons/services/dynamics-365fo.png'
-import mobileApplicationsIcon from '../assets/icons/services/mobile-applications.png'
-import aiAutomationIcon from '../assets/icons/services/ai-automation.png'
+import { CodeIcon } from '@phosphor-icons/react/Code'
+import { CpuIcon } from '@phosphor-icons/react/Cpu'
+import { CubeIcon } from '@phosphor-icons/react/Cube'
+import { DeviceMobileIcon } from '@phosphor-icons/react/DeviceMobile'
+import { FlowArrowIcon } from '@phosphor-icons/react/FlowArrow'
+import { MegaphoneIcon } from '@phosphor-icons/react/Megaphone'
+import { TreeStructureIcon } from '@phosphor-icons/react/TreeStructure'
 
-const IMAGE_ICONS = {
-  'custom-business-software': customSoftwareIcon,
-  'dynamics-365fo': dynamics365foIcon,
-  'web-mobile-applications': mobileApplicationsIcon,
-  'ai-whatsapp-automation': aiAutomationIcon,
-}
-
-// Use the supplied artwork where available; keep simple line icons for the other service areas.
 const ICONS = {
-  'system-integration': IconLayers,
-  'business-automation': IconWorkflow,
+  'custom-business-software': CodeIcon,
+  'dynamics-365fo': CubeIcon,
+  'system-integration': TreeStructureIcon,
+  'business-automation': FlowArrowIcon,
+  'web-mobile-applications': DeviceMobileIcon,
+  'ai-whatsapp-automation': CpuIcon,
+  'social-media-marketing': MegaphoneIcon,
 }
 
 export default function ServiceIcon({ slug, className = 'icon' }) {
-  const image = IMAGE_ICONS[slug]
-  if (image) {
-    return <img className={`${className} service-icon-image`} src={image} alt="" aria-hidden="true" />
-  }
-
-  const Icon = ICONS[slug] ?? IconCode
-  return <Icon className={className} />
+  const Icon = ICONS[slug] ?? CodeIcon
+  return <Icon className={className} weight="duotone" aria-hidden="true" />
 }

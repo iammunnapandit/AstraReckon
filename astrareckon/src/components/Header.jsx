@@ -5,7 +5,7 @@ import ServiceIcon from './ServiceIcon'
 import { Arrow, IconChevronDown, IconClose, IconMail, IconMenu } from './Icons'
 import { CONTACT_EMAIL, FRAMEWORK, NAV, SERVICES } from '../data/content'
 
-const OFFERINGS = ['Custom software', 'System integration', 'Business automation', 'AI & WhatsApp']
+const OFFERINGS = ['Custom software', 'System integration', 'Business automation', 'AI & WhatsApp', 'Social media marketing']
 
 const serviceHref = (slug) => `/services/#${slug}`
 
@@ -116,6 +116,11 @@ export default function Header({ page }) {
                               </a>
                             </li>
                           ))}
+                          <li>
+                            <a className="subnav__link subnav__all arrow-move" href={item.href}>
+                              View All Services <Arrow />
+                            </a>
+                          </li>
                         </ul>
                       </div>
                     )}

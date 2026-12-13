@@ -31,7 +31,7 @@ export const INTENDED_MESSAGE =
 
 // 3. Hero
 export const HERO_TEXT =
-  'AstraReckon helps businesses turn complex and manual processes into simple, connected digital solutions through custom software, system integration, business automation, ERP and AI-powered solutions.'
+  'AstraReckon builds custom software, automates routine work with AI and helps you reach customers on social media.'
 export const HERO_SUPPORT = ['Understand the problem.', 'Design the solution.', 'Build for growth.']
 
 // 4. About AstraReckon
@@ -48,13 +48,14 @@ export const VALUES = [
   ['Built for Growth', 'Design solutions that can evolve as business requirements, users and operations grow.'],
 ]
 
-// 6. Our Services: the six core areas. `slug` is the anchor on the Services page.
+// 6. Our Services. The slug links to the detail section. Featured services also have a hero label.
 export const SERVICES_INTRO =
-  'We help businesses digitize, connect and automate their operations through practical technology solutions designed around their processes.'
+  'We build software around your business, connect the systems your team uses and help you reach new customers through social media.'
 export const SERVICES = [
   {
     slug: 'custom-business-software',
     title: 'Custom Business Software',
+    heroLabel: 'Custom Software',
     summary: 'Software designed around the way your business actually works.',
     capabilities: [
       'Custom business applications',
@@ -73,6 +74,7 @@ export const SERVICES = [
   {
     slug: 'dynamics-365fo',
     title: 'Dynamics 365FO',
+    heroLabel: 'Dynamics 365FO',
     summary: 'Connect finance, supply chain and operational processes with Microsoft Dynamics 365 Finance & Operations.',
     capabilities: [
       'Finance and accounting',
@@ -123,6 +125,7 @@ export const SERVICES = [
   {
     slug: 'web-mobile-applications',
     title: 'Web & Mobile Applications',
+    heroLabel: 'Mobile Applications',
     summary: 'Build modern digital applications for customers, employees and business operations.',
     capabilities: [
       'Business websites',
@@ -140,6 +143,7 @@ export const SERVICES = [
   {
     slug: 'ai-whatsapp-automation',
     title: 'AI & WhatsApp Automation',
+    heroLabel: 'AI Automation',
     summary: 'Use AI and conversational automation to improve customer engagement and business workflows.',
     capabilities: [
       'AI chatbots',
@@ -153,6 +157,22 @@ export const SERVICES = [
     ],
     photo: 'service-ai-whatsapp',
     alt: 'WhatsApp messaging symbols connected through digital workflows',
+  },
+  {
+    slug: 'social-media-marketing',
+    title: 'Social Media Marketing',
+    heroLabel: 'Social Media Marketing',
+    summary: 'Reach the right audience with social content and ad campaigns, then see which posts lead to enquiries.',
+    capabilities: [
+      'Audience research',
+      'Content calendars',
+      'Post design and copy',
+      'Community management',
+      'Paid social campaigns',
+      'Performance reports',
+    ],
+    photo: 'case-seo',
+    alt: 'Campaign dashboard showing click-through rates and performance trends',
   },
 ]
 
@@ -240,6 +260,7 @@ export const FOOTER_SERVICES = [
   ['AI Solutions', 'ai-whatsapp-automation'],
   ['Web & Mobile Applications', 'web-mobile-applications'],
   ['WhatsApp Automation', 'ai-whatsapp-automation'],
+  ['Social Media Marketing', 'social-media-marketing'],
 ]
 
 // Sections below are not on the site at present (see App.jsx); their copy is unchanged.

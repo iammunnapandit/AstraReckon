@@ -83,7 +83,7 @@ html.modal-open {
 
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: min(320px, 100%);
   overflow-x: clip;
   font-family: var(--font);
   font-size: var(--fs-body);
